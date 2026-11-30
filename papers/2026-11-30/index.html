@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>论文精读 · 2026-11-30</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fffdf9; --ink:#1f1e1c; --muted:#6f6a62;
+  --line:#e7e1d6; --accent:#c96442; --accent-soft:#f8ede7; --soft:#f3efe7;
+  --serif:"Tiempos Text","Iowan Old Style",Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.shell{max-width:1080px;margin:0 auto;padding:44px 24px 96px;display:grid;grid-template-columns:252px minmax(0,1fr);gap:64px;align-items:start}
+
+/* 左侧目录 */
+.sidebar{position:sticky;top:36px}
+.brand{display:inline-block;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.side-date{font-family:var(--serif);font-size:19px;line-height:1.4;margin:10px 0 4px}
+.side-count{color:var(--muted);font-size:13px;margin:0 0 22px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 10px 9px 8px;border-radius:9px;text-decoration:none;color:#4d4942;font-size:13.5px;line-height:1.45;border-left:2px solid transparent;transition:background .15s,color .15s}
+.nav a:hover{background:var(--soft)}
+.nav a .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.nav a .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nav a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent)}
+.nav a.active .n{color:var(--accent)}
+.side-foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.side-foot a{color:var(--muted);text-decoration:none}
+.side-foot a:hover{color:var(--accent)}
+
+/* 顶部栏（移动端） */
+.topbar{display:none;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,245,240,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px var(--sans)}
+.topbar-title{font-family:var(--serif);font-size:15px;color:#3d3933}
+.overlay{display:none;position:fixed;inset:0;background:rgba(31,30,28,.32);z-index:20}
+.overlay.show{display:block}
+
+/* 内容 */
+.hero{padding:2px 2px 10px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.2;letter-spacing:-.015em;margin:6px 0 10px}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 32px 24px;margin:28px 0 0;box-shadow:0 1px 2px rgba(60,50,35,.04),0 8px 24px -18px rgba(60,50,35,.22);scroll-margin-top:76px}
+.kicker{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:12px}
+.badge{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-weight:600;font-size:11.5px}
+.date{font-variant-numeric:tabular-nums}
+.paper h2{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.38;letter-spacing:-.01em;margin:12px 0 6px}
+.en{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}
+.one-liner{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 16px;font-size:17.5px;line-height:1.75;margin:0 0 4px}
+.one-liner b,.takeaway b{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+section{margin:22px 0 0}
+section h3{font:600 11.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+section p{margin:0;font-size:16.5px;line-height:1.85}
+.result{font-weight:500}
+.terms dl{margin:0;display:grid;gap:10px}
+.term{display:grid;grid-template-columns:118px 1fr;gap:14px;font-size:15.5px;line-height:1.7}
+.term dt{font-weight:600;color:#3d3933}
+.term dd{margin:0;color:#5a554d}
+.takeaway{margin:24px 0 0;padding:14px 16px;border:1px solid #e3d9c8;border-radius:12px;background:var(--soft);font-size:16px;line-height:1.75}
+.checks{margin:4px 0 0;padding-left:20px;font-size:16px;line-height:1.8}
+.checks li{margin:3px 0}
+details{margin:22px 0 0;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+details summary{cursor:pointer;font-weight:600;color:#5a554d}
+details p{margin:10px 0 0;line-height:1.8}
+.paper-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.reading{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.links{margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.links a{display:inline-block;text-decoration:none;font:600 13px var(--sans);color:var(--accent);border:1px solid #e6cdc2;background:#fff;border-radius:999px;padding:7px 14px}
+.links a:hover{background:var(--accent-soft)}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin:36px 0 0}
+.foot a{color:var(--muted)}
+.issue-list{list-style:none;padding:0;margin:28px 0 0}
+.issue-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px}
+.issue-list a{color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:600;font-size:18px}
+.issue-list .meta{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-family:var(--sans)}
+
+@media (max-width:1023px){
+  .shell{display:block;padding:0 16px 72px}
+  .topbar{display:flex}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:84%;max-width:330px;background:var(--card);border-right:1px solid var(--line);padding:22px 18px;overflow:auto;z-index:25;transform:translateX(-104%);transition:transform .22s ease;box-shadow:0 0 40px rgba(60,50,35,.14)}
+  .sidebar.open{transform:none}
+  .hero{padding:22px 2px 6px}
+  .hero h1{font-size:30px}
+  .paper{padding:22px 20px 18px;border-radius:16px;margin-top:22px}
+  .paper h2{font-size:21px}
+  .term{grid-template-columns:96px 1fr;gap:10px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#151412;--card:#1d1b18;--ink:#ece7df;--muted:#a19a8f;--line:#2e2a24;--accent-soft:#3a2822;--soft:#24211c}
+  .topbar{background:rgba(21,20,18,.92)}
+  .nav a{color:#b9b1a5}
+  .nav a.active{color:#e08a68}
+  .term dt{color:#ddd6ca}
+  .term dd{color:#b9b1a5}
+  .reading,details summary{color:#b9b1a5}
+  .links a{background:transparent;border-color:#4a352c}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="打开目录">☰ 目录</button>
+  <span class="topbar-title">2026 / 11 / 30</span>
+</header>
+<div class="overlay"></div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="../">Weekly Papers</a>
+    <p class="side-date">2026 / 11 / 30</p>
+    <p class="side-count">6 篇 · AI 编码 / 编程代理 · LLM 应用工程 · Web 全栈 / 前端工程 · 开发者工具 / 测试 / 工程效率</p>
+    <nav class="nav"><a href="#p1"><span class="n">01</span><span class="t">编码智能体过度编辑多少，为何？仓库级智能体补丁中非…</span></a><a href="#p2"><span class="n">02</span><span class="t">并行子智能体何时对编码有效？面向仓库构建的实证研究</span></a><a href="#p3"><span class="n">03</span><span class="t">MultiVerse：面向框架下真实任务委派的可靠…</span></a><a href="#p4"><span class="n">04</span><span class="t">SkillACE：通过自适应错误分类法的细粒度智能…</span></a><a href="#p5"><span class="n">05</span><span class="t">SecretSifter：面向实时Web流量的运行…</span></a><a href="#p6"><span class="n">06</span><span class="t">面向安全LLM代码生成的静态分析引导</span></a></nav>
+    <div class="side-foot"><a href="../">← 往期</a></div>
+  </aside>
+  <main class="content">
+    <div class="hero">
+      <h1>6 篇值得看的论文</h1>
+      <p>先看人话版，再决定要不要读原文。</p>
+    </div>
+    
+<article class="paper" id="p1">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">1</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-11-25</span></div>
+    <h2>编码智能体过度编辑多少，为何？仓库级智能体补丁中非必要编辑的实证研究</h2>
+    <p class="en">How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>回放 agent 轨迹、逐块回滚，量化 agent 多改了哪些代码、这些改动从哪来。</div>
+
+  <section><h3>它要解决什么</h3><p>agent 生成的补丁比开发者的大，大家习惯把「大」直接当成过度编辑。但行数多不代表改动没必要，也说不清多出来的是什么、在什么时候写的。</p></section>
+  <section><h3>为什么值得读</h3><p>你在做 AI 编程工具和 agent，自己的 agent 也会写多余代码，但缺少手段衡量到底多改了什么。这篇给出可复用的评测方法，也指向 harness 层剪枝和模型训练两条落地路径。</p></section>
+  <section><h3>怎么做的</h3><p>先完整回放 agent 的轨迹，确认回放出的最终状态和提交的补丁完全一致（SWE-bench Verified 上 96.7% 的轨迹能对上）。把最终补丁切成若干「单元」，每个单元是能单独回滚的一段连续改动行，并追溯它由哪一步写入。接着把每个单元单独撤掉、重跑任务测试：撤掉后测试失败，说明这段必要；测试仍然通过，说明它多余。再给写入这些单元的那一步打上角色标签（探索/复现/试探算调试，修复/修订算修复，回退算清理），用两条确定性规则和 GPT-6.1 Sol 判断。开发者的补丁用同样方法评分，作为基线。类比：像把改好的文档逐段删掉，再交给审稿人看还读不读得通，读不通就说明这一段是必要的。</p></section>
+  <section><h3>关键结果</h3><p class="result">agent 补丁的行数中位数是开发者的 2.33 倍，但只看代码单元，比例是 0.86，按必要性算平均 NPcode 0.887 对开发者 0.864，11/18 个模型比开发者留下的多余代码更少。平均 11% 的代码单元多余，其中 89% 会改变行为；用 agent 能看到的测试来剪枝，召回 67%、精确 46%，89% 剪枝后的补丁仍能通过任务测试。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>单元（unit）</dt><dd>补丁里一小段连在一起的改动行，可以单独撤掉。</dd></div><div class="term"><dt>NPcode（代码必要性精确率）</dt><dd>一个补丁的代码单元里，撤掉就会让测试失败的那部分占多少。</dd></div><div class="term"><dt>行为探针（behavioral probe）</dt><dd>写一小段脚本调用被改的代码，对比改动前后输出，看测试没覆盖的输入上行为变没变。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>多余代码只有约 11%，而且 83% 出自修复步骤、几乎不来自调试步骤，所以该治的是模型写代码的方式，不是让 agent 事后清理调试残留。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我自己的 agent 提交的补丁里，多出来的行数是测试和文档，还是代码？</li><li>我的评测只看解决率够不够？要不要加一个「回滚单元后测试是否还过」的必要性指标？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>智能体补丁大于开发者补丁，但大小不能说明额外编辑是否必要、类型与来源。提出DRA，将补丁块追溯至写入步骤并回退重跑测试判定必要性。分析18个模型在SWE-bench与DeepSWE上的7660条轨迹。智能体代码必要性与开发者相当；SWE-bench上约11%代码单元仍非必要，89%改变行为。建议基准报告代码必要性并采用框架级剪枝。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，方法部分（第 3 节）值得细看；需要先了解 SWE-bench 的任务测试和 agent 轨迹（动作 + 观察序列）的基本概念。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.34875">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.34875">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p2">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">2</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-11-25</span></div>
+    <h2>并行子智能体何时对编码有效？面向仓库构建的实证研究</h2>
+    <p class="en">When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>并行子智能体多数任务只增加成本，只在三种情况下才有用</div>
+
+  <section><h3>它要解决什么</h3><p>现在编码 agent 能从一份规格说明出发，构建整个代码仓库。Codex 和 Claude Code 允许主 agent 把活分给并行子 agent，但没人验证过这样做是否让程序变好，而成本可能翻几倍。</p></section>
+  <section><h3>为什么值得读</h3><p>你在写 agent 工具，也要决定给 agent 多少并发、多少钱。这篇给出了可以立刻照做的判断条件和替代做法。</p></section>
+  <section><h3>怎么做的</h3><p>作者在 Codex 里对比两种配置：Single 是一个 agent 独自干，Multi 是主 agent 可以派活给最多 20 个子 agent。任务来自 NL2Repo 和 ProgramBench 两个构建仓库的基准，ProgramBench 还额外给一份可运行的参考程序。所有运行都录成「分数随时间」和「分数随成本」两条曲线，在等时间和等成本下比较。作者还做干预实验：给单 agent 加一句「先探测参考程序」的提示，以及把长会话换成不断新建的空上下文会话。类比：这像装修队，派 20 个工人同时刷墙不一定更快，因为要先对齐颜色和工序；但如果一个工人从来不验收，派个监理反而最划算。</p></section>
+  <section><h3>关键结果</h3><p class="result">随机抽的任务上，并行子智能体只把隐藏测试通过率提高约 1 到 5 个百分点，成本是单 agent 的 2.6 到 3.8 倍。困难任务上差距明显：atlas 任务单 agent 停在 47%，子 agent 到 77%；加一句探测提示后单 agent 到 75%，成本只有一小部分。在 GPT-6.1 Sol 上单 agent 已通过 88%，子 agent 只多 2 个百分点。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>子智能体（subagent）</dt><dd>主 agent 另外开启的一个独立 agent，有自己的对话，干完把结果交回来。</dd></div><div class="term"><dt>隐藏测试（hidden tests）</dt><dd>评分用的测试，agent 看不到，所以它只能自己判断什么时候算做完。</dd></div><div class="term"><dt>上下文腐烂（context rot）</dt><dd>对话越长，模型越容易反复改同一处代码却没什么进步。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>先花一句话让单 agent 去跑参考程序做对照，多数情况下比开子 agent 更划算。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 在宣布完成之前，有没有拿参考实现逐项对比行为和退出码？</li><li>我的长会话是不是在原文件上反复小改、分数不再上涨？如果是，换新会话比加并发更有效。</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>研究主智能体委派并行子智能体在仓库构建任务中的效果。在NL2Repo与ProgramBench上按等时间、等成本比较并做干预分析。随机任务中并行子智能体仅提升隐藏测试通过率约1–5个百分点，成本最高达3.8倍。困难任务收益较大，机制为自检、新上下文与模块化：提示先探测参考程序、定期新会话或模块化代码可复现收益。否则主要增加成本。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看第 1 节的结论和第 2 节的实验设置表；不需要多智能体理论前置，会读基准和 prompt 就行。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.33893">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.33893">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p3">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">3</span><span class="badge">LLM 应用工程</span><span class="date">2026-11-27</span></div>
+    <h2>MultiVerse：面向框架下真实任务委派的可靠工具使用基准</h2>
+    <p class="en">MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>MultiVerse 发布了一个 agent 工具调用评测集：35 个模拟服务、809 个工具，还横向比较模型和 harness。</div>
+
+  <section><h3>它要解决什么</h3><p>agent 越来越常被派去跨多个服务连续调用工具，但用户的请求常常缺信息，还附带指令约束。现有评测大多不让 agent 回头问用户，也很少在同一批任务上比较不同 harness 下的表现。</p></section>
+  <section><h3>为什么值得读</h3><p>你做 agent 和 AI 编程工具，迟早要回答「换模型还是换壳更有效」这类问题。这篇给了可复现的沙箱、判分器和多轮用户模拟的具体做法，可以直接借鉴。</p></section>
+  <section><h3>怎么做的</h3><p>它把 35 个真实服务的 API 接口做成离线模拟，共 809 个工具；每个任务自带一份初始数据库快照，同样的操作永远得到同样的结果。任务分四种设置：单轮、带行为指令的单轮、多轮澄清、多轮澄清加指令。多轮任务里有个「用户模拟器」——一个只掌握少量隐藏信息、不会主动补全的 LLM 用户，专门测 agent 会不会开口问。评分用确定性断言查最终服务状态，再加 LLM 判分器查指令遵循，两者分开算。类比：像把 35 个 App 的后台数据库各拍一张快照塞进一个盒子，让 agent 在盒子里操作，盒子外面没有任何真实依赖，谁来跑结果都一样。基础设施报错的任务会重跑，不算 agent 失败。</p></section>
+  <section><h3>关键结果</h3><p class="result">最强的模型与 harness 组合成功率为 70.0%（GPT 6 Astra + OpenHands），最好的开源模型是 52.4%（Kim K3 + OpenClaw）。多轮设置里 29.5% 的尝试一轮就结束，agent 压根没去问用户；在带指令的设置里，30.6% 的失败尝试完成了任务但违反了行为指令。端用户 harness 平均只比裸循环低 0.05 个百分点，但单个组合的涨落很大。判分器与人工复核的一致率为 92–100%。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>harness</dt><dd>包在模型外面的那层程序，负责系统提示词、暴露哪些工具、怎么管理上下文和重试。</dd></div><div class="term"><dt>user simulator</dt><dd>一个扮演用户的 LLM，只知道自己那份隐藏信息，被问才答，不会主动提醒 agent 缺什么。</dd></div><div class="term"><dt>verifier</dt><dd>自动判分的程序，看最终数据库状态或整条操作轨迹，判断这次任务算不算成功。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>「该不该问用户」是当前 agent 最普遍的短板，而换 harness 的收益高度依赖具体模型，没有通吃的壳。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你的 agent 是否需要跨多个服务、多步调用工具，并且经常遇到用户信息不全的情况？</li><li>你想比较的是模型本身，还是模型加壳之后的整体效果？如果只关心单一模型分数，这篇的价值会打折。</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>MultiVerse是跨服务工具使用基准，在沙箱中模拟35项服务、809个工具。任务含行为指令与多轮设置，检验智能体能否向沉默用户索取缺失信息，并比较12个模型在裸框架与4种终端框架下的表现。最佳组合成功率70.0%，开源模型52.4%；29.5%多轮尝试未咨询用户；无框架始终最优。基准可区分基础设施与框架等错误。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读第 4 节和附录 D 即可，重点看任务怎么造、用户模拟器和判分器怎么定义；不需要前置理论，有评测或后端经验就能读懂。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.37957">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.37957">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p4">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">4</span><span class="badge">LLM 应用工程</span><span class="date">2026-11-27</span></div>
+    <h2>SkillACE：通过自适应错误分类法的细粒度智能体技能演化</h2>
+    <p class="en">SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>按错误类型拆分 Skill 库，让每条经验只修一类错</div>
+
+  <section><h3>它要解决什么</h3><p>现有方法把 agent 的执行经验写成 Skill，要么全塞进一个共享文档，要么按任务维护一个技能库。但同一个 Skill 覆盖的任务失败原因往往不同，为修一个错加的规则，会弄坏本来能做对的任务。</p></section>
+  <section><h3>为什么值得读</h3><p>如果你在做 agent 的记忆或经验沉淀，这篇给了一个具体的积累单位：按错误分类，而不是按任务分类。它的循环结构，可以直接搬进你自己的技能库和自迭代流程。</p></section>
+  <section><h3>怎么做的</h3><p>每批任务先由 Solver 执行，Reflector 读失败轨迹，给每个失败打一个错误类别标签；已有类别就归进去，新错误就新建一类。Evolver 只拿某一类的失败去改那一类对应的那个 Skill，别的 Skill 不动，这个类别与 Skill 的配对在演化过程中一直保持。候选 Skill 要先过本地验证：该类任务平均分要涨，本批原本成功的任务分不能跌。再过全局验证：验证集平均分不能跌，才准入库。类比：像医院分诊，不是把所有病人塞进同一个科室一起治，而是先按病因分诊，每个科室只研究自己那类病，开的药方不会互相打架。</p></section>
+  <section><h3>关键结果</h3><p class="result">在 4 个 agent 基准上，平均分从不用 Skill 的 61.8 提到 73.3，涨 11.5 分；把 Reflector 和 Evolver 换成 GPT-5.5 后到 76.4。学到的 Skill 不重新演化直接给 Qwen3.5-9B 用，平均分从 40.5 到 62.6。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>Skill</dt><dd>一份可复用的操作说明文档，执行任务时按需加载进提示词，不改模型参数。</dd></div><div class="term"><dt>错误分类法</dt><dd>把失败按「为什么失败」归类的两层目录，先分任务场景，再分具体错误类型。</dd></div><div class="term"><dt>规则干扰</dt><dd>为修 A 错误加的规则，反而让原本能做对的 B 任务失败。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>做 agent 经验积累时，先想清楚积累单位，按错误分类比按任务分类更抗干扰。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你手上有足够多的失败样本，并且能把失败归因到具体错误类型吗？</li><li>你的验证集够不够大，能挡住一次 Skill 修改带来的回退？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>技能自演化使LLM智能体无需更新参数即可积累可复用过程知识。现有方法将经验整合为单一技能或技能库，但共享技能的任务常因不同原因失败，修订会混合无关错误并相互干扰。SkillACE从失败中归纳自适应错误分类，每类配一个仅用该类失败修订的细粒度技能。四个基准上平均较无技能提升11.5分，技能可迁移至其他LLM。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看 3.3 和 3.4 两节的循环设计，前置知识只需要了解 ReAct 式的 agent 循环和 Skill、记忆库的基本做法，不涉及模型训练。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.37670">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.37670">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p5">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">5</span><span class="badge">Web 全栈 / 前端工程</span><span class="date">2026-11-20</span></div>
+    <h2>SecretSifter：面向实时Web流量的运行时密钥检测引擎</h2>
+    <p class="en">SecretSifter: A Runtime Secret-Detection Engine for Live Web Traffic</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>在浏览器收到响应那一刻扫描泄漏密钥的开源引擎，Burp、Chrome、桌面三端可用。</div>
+
+  <section><h3>它要解决什么</h3><p>现有的密钥扫描工具都在源码仓库和 CI 阶段跑。但密钥有时是打包时被编译进 bundle，或者运行时才由接口下发到浏览器，这类密钥从没出现在仓库里，所以扫不到。</p></section>
+  <section><h3>为什么值得读</h3><p>你用 Next.js、Vite、webpack 做前端时，很容易把环境变量编进产物，或塞进 SSR 状态对象（如 __NEXT_DATA__）发给浏览器。这个工具正好盯这一层，而且带 REST 和 MCP 接口，可以被 agent 或 CI 直接调用。</p></section>
+  <section><h3>怎么做的</h3><p>工具挂在三种抓包位置：Burp 代理、Chrome 扩展通过调试协议抓响应、桌面版用 Playwright 爬虫加本地中间人代理。抓到内容后先展开完整表面：JS bundle、拆分 chunk、SSR 状态对象、JSON、XML、表单请求体、请求头、HAR。再用 134 条格式规则（认 GitHub、AWS、Stripe 这类固定格式）加 52 条上下文规则（值附近要有厂商关键词），配合 Shannon 熵（衡量字符串有多“随机”，随机度高的更像密钥）打分，最后去重并可选交给 LLM 分类真假。类比：这像在送货上门那一刻开箱验货——仓库出货检查查不出来，因为东西是打包时才塞进去的，或者到现场才装车。三个版本共用一个 Java 检测核心，核心以 MIT 开源，AI 分类默认关闭。</p></section>
+  <section><h3>关键结果</h3><p class="result">在 GT-198（198 个来自 56 个生产站点的真实泄漏值）上，确定性检测阶段默认配置达到 79.8% 召回、86.8% 精确率，论文称是被评测系统中 F1 最高的。合成靶场 InsecureShield 上一次批量扫描报出 29 条 HIGH 级发现。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>shift-left 扫描</dt><dd>把安全检查提前到写代码和提交阶段做，比如扫 git 仓库。</dd></div><div class="term"><dt>Shannon 熵</dt><dd>衡量一串字符有多乱的分数，越乱越像真密钥而不是普通单词。</dd></div><div class="term"><dt>MCP</dt><dd>一种让外部 AI agent 调用工具的标准接口，工具把能做的事列出来给模型用。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>密钥泄漏有一半发生在仓库以外，得在流量真正到达浏览器时再查一遍。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你的前端产物或接口响应里，是否可能出现不该给浏览器的 key？</li><li>你需要的是拦截真实流量的工具，还是只想在提交前扫源码？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>客户端交付的Web产物中可能嵌入凭据，形成仓库期扫描无法观察的运行时攻击面。SecretSifter开源运行时密钥检测引擎，检查实时Web流量并在凭据送达浏览器时报告。它结合格式锚定与上下文门控规则、语义键名提取、香农熵评分及CryptoJS/AES硬编码检测，提供Burp、Chrome扩展和桌面版及REST/MCP接口。在GT-198基准上默认配置召回79.8%、精确率86.8%，F1最高。检测核心以MIT许可开源。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看第 2 节的三种部署方式和第 4 节的评测口径；有 HTTP 代理或 Burp 使用经验、懂前端打包就够。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.28168">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.28168">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p6">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">6</span><span class="badge">开发者工具 / 测试 / 工程效率</span><span class="date">2026-11-19</span></div>
+    <h2>面向安全LLM代码生成的静态分析引导</h2>
+    <p class="en">Static Analysis Guidance for Secure LLM Code Generation</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>生成代码时检测到告警就回滚，把告警塞回上下文，比迭代修复便宜得多</div>
+
+  <section><h3>它要解决什么</h3><p>LLM 写的代码经常不安全。静态分析器便宜又到处都有，但现有做法把它放进多轮修复循环里，token 成本高，还说不清告警本身起了多大作用。</p></section>
+  <section><h3>为什么值得读</h3><p>你如果在做 AI 编程工具或 agent，这条思路可以直接抄：在生成过程中插入检查并回滚，而不是生成完再整轮重写。它的成本结论能帮你判断值不值得加这个功能。</p></section>
+  <section><h3>怎么做的</h3><p>作者做了一个 harness（生成过程的调度器），模型每写完一行就检查语法是否合法，合法就跑一次静态分析。分析器报警时，生成停下，把代码退回到报警行之前，再把告警内容塞回模型的上下文，然后继续往下生成。两种塞法：Comment 把告警写成代码注释插在生成位置，Steering 把告警写进用户消息末尾的专门区块，附上规则编号、CWE、消息和一条预先用 GPT 生成好的修复建议。同一告警再次出现就整段重来，一条样本最多回滚 5 次，最多同时挂 2 条告警。类比：像边写作文边有个老师傅站在旁边，你写到这行他立刻喊停，让你擦掉这行重写，而不是等整篇交上去再打回来重写全篇。</p></section>
+  <section><h3>关键结果</h3><p class="result">输出 token 是基线的 0.9 到 1.9 倍，而迭代式方法最多要 24.1 倍。DeepSeek-V4.1-flash 在 RiskyPy 上，Steering 把「功能正确且安全」的比例从 52.5% 提到 64.4%，用 1.7 倍 token；最好的迭代方法 FDSP 是 66.2%，但要 9.8 倍 token。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>静态分析器</dt><dd>不运行代码、只看源码就猜哪里可能有漏洞的工具，比如 Semgrep、Bandit。</dd></div><div class="term"><dt>回滚</dt><dd>把已经生成的内容删回到某个更早的位置，从那里重新生成。</dd></div><div class="term"><dt>过度顺从（overcompliance）</dt><dd>模型太听分析器的话，哪怕告警和任务要求冲突也照改，结果把程序改坏了。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>只有当告警有局部改法、且不和任务要求打架时，生成中的告警引导才划算；模型不够强或修复需要重构代码时，它会帮倒忙。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你的生成链路能不能做到边生成边检查、随时截断并回滚？如果不能，这套方法就用不上。</li><li>你手上的规则里有几条是「改一行就修好」的？告警会不会和用户明确要求冲突？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>本文提出以静态分析反馈引导安全LLM代码生成：警报时回滚，将发现以注释或用户消息注入，并与迭代修复及无分析器基线比较。生成中引导成本低且有效；在RiskyPy上功能且安全程序由52.5%升至64.4%，接近最佳迭代66.2%且token不足其1/5。局部修复规则获益最大；警报冲突或需重构时不宜使用。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看第 3 节两种策略的实现细节和第 4.3 节的按规则结果分析，需要一点静态分析和 LLM 解码的基础概念。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.26312">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.26312">PDF</a></p>
+  </footer>
+</article>
+    <p class="foot">内容由 LLM 依据论文生成，数字与结论请以原文为准</p>
+  </main>
+</div>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var papers = Array.prototype.slice.call(document.querySelectorAll('.paper'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        links.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    papers.forEach(function (paper) { io.observe(paper); });
+  }
+  if (links.length) links[0].classList.add('active');
+
+  var sidebar = document.querySelector('.sidebar');
+  var overlay = document.querySelector('.overlay');
+  var button = document.querySelector('.menu-btn');
+  function close() {
+    if (!sidebar) return;
+    sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('show');
+  }
+  if (button) {
+    button.addEventListener('click', function () {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    });
+  }
+  if (overlay) overlay.addEventListener('click', close);
+  links.forEach(function (link) { link.addEventListener('click', close); });
+})();
+</script>
+</body>
+</html>

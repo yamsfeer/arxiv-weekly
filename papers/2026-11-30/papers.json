@@ -1,0 +1,202 @@
+[
+  {
+    "id": "2611.34875",
+    "title": "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
+    "abstract": "Agent patches are larger than developers', which is widely read as over-editing. But patch size does not say whether the extra edits are needed, what they are, or where they come from. We introduce Delta Residue Attribution (DRA), which replays agent trajectories, traces every block (unit) of the final patch to the step that wrote it, reverts each unit, and reruns the task tests to decide whether the unit is needed. We apply DRA to 7,660 resolved GitHub Copilot CLI trajectories from 18 frontier models on SWE-bench Verified (6,728) and DeepSWE (932), and grade developer patches using the same method. Agent patches do change more lines than developers'; on SWE-bench Verified the majority of extra edits add tests (61%) and documentation (13%) while on DeepSWE, most extra edits are code (58%). On both benchmarks, agents' code is on average at least as necessary as developers' (mean $NP_{code}$ 0.887 vs. 0.864 on SWE-bench Verified, where 11 of 18 models leave less unneeded code than developers, and 0.797 vs. 0.785 on DeepSWE). On average, 11% of an agent patch's code units on SWE-bench Verified are still unneeded, and 89% of those change behavior. Debug steps write almost none of the unneeded code. Code necessity differs substantially by model; it is unrelated to resolve rate on SWE-bench Verified and negatively correlated with it on DeepSWE (Spearman -0.59, p = 0.01). On SWE-bench Verified, pruning with DRA using only the tests the agent can see (its own tests and the repository's) removes the majority of unneeded code but also some needed code (67% recall, 46% precision), and 89% of pruned patches still resolve the task; asking the agent to audit its own diff is more precise but less effective (36% recall, 66% precision). We recommend that benchmarks report code necessity next to resolve rate and that over-editing be addressed through model training and harness-level pruning.",
+    "published": "2026-11-25",
+    "authors": [
+      "Aakash Goel",
+      "Benjamin Steenhoek",
+      "Yu Hu"
+    ],
+    "url": "https://arxiv.org/abs/2611.34875",
+    "pdf": "https://arxiv.org/pdf/2611.34875",
+    "topic": "AI 编码 / 编程代理",
+    "categories": [
+      "cs.SE",
+      "cs.AI"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 7,
+    "days_old": 5,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 93.0,
+    "llm_quality": 86.0,
+    "llm_reason": "大规模实证拆解agent多余改动，直接指导编程agent补丁质量优化",
+    "title_zh": "编码智能体过度编辑多少，为何？仓库级智能体补丁中非必要编辑的实证研究",
+    "abstract_zh": "智能体补丁大于开发者补丁，但大小不能说明额外编辑是否必要、类型与来源。提出DRA，将补丁块追溯至写入步骤并回退重跑测试判定必要性。分析18个模型在SWE-bench与DeepSWE上的7660条轨迹。智能体代码必要性与开发者相当；SWE-bench上约11%代码单元仍非必要，89%改变行为。建议基准报告代码必要性并采用框架级剪枝。"
+  },
+  {
+    "id": "2611.33893",
+    "title": "When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction",
+    "abstract": "LLM-based coding agents are increasingly used for long-horizon tasks such as building an entire program from a specification. Products like Codex and Claude Code let an agent delegate work to parallel subagents, multiplying run cost, yet it remains unclear whether and when delegation produces a better program. We compare a single agent with a main agent delegating to subagents on repository-construction tasks from NL2Repo and ProgramBench (which also provides an executable reference program). We compare scores at equal time and equal cost, run intervention experiments, and analyze fine-grained behavior. On randomly drawn tasks, parallel subagents raise hidden-test pass rates by only about 1 to 5 percentage points at up to 3.8x the cost of a single agent. Their gain is larger on hard tasks, where we find evidence of three mechanisms. Self-checking: with GPT-5.6 Sol, one sentence telling a single agent to probe the reference program first recovers most of this gain at a fraction of the cost; from GPT-5.6 Sol to GPT-6.1 Sol, the gain shrinks as single agents check their own work more. Fresh context: in extended runs, a single agent that periodically starts a new session with an empty conversation makes faster early progress in every comparison than one that resumes its conversation. Modularity: multi-agent runs produce more modular code (more files and shorter functions), closer to the upstream source. We observe similar patterns in a smaller replication with Opus 5.5 on Claude Code. Overall, subagents help when (i) a single agent stops checking too early, (ii) a long session keeps editing with little improvement, or (iii) modular code helps on the task; otherwise, they mainly add cost.",
+    "published": "2026-11-25",
+    "authors": [
+      "Zhiheng Lyu",
+      "Chengyu Yin",
+      "Lingming Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2611.33893",
+    "pdf": "https://arxiv.org/pdf/2611.33893",
+    "topic": "AI 编码 / 编程代理",
+    "categories": [
+      "cs.MA",
+      "cs.AI"
+    ],
+    "primary_category": "cs.MA",
+    "comment": "50 pages (18 pages main text, plus references and appendices), 10 figures. Code: https://github.com/cogito233/subagent-study ; Dataset: https://huggingface.co/datasets/cogito233/subagent-study-data",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 4,
+    "days_old": 5,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 94.0,
+    "llm_quality": 85.0,
+    "llm_reason": "量化并行子agent的成本收益与替代机制，可直接指导agent架构设计",
+    "title_zh": "并行子智能体何时对编码有效？面向仓库构建的实证研究",
+    "abstract_zh": "研究主智能体委派并行子智能体在仓库构建任务中的效果。在NL2Repo与ProgramBench上按等时间、等成本比较并做干预分析。随机任务中并行子智能体仅提升隐藏测试通过率约1–5个百分点，成本最高达3.8倍。困难任务收益较大，机制为自检、新上下文与模块化：提示先探测参考程序、定期新会话或模块化代码可复现收益。否则主要增加成本。"
+  },
+  {
+    "id": "2611.37957",
+    "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+    "abstract": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark for such tasks must use realistic service interfaces, support multi-turn user interaction, assess instruction-based behavioral steering, and compare models across harnesses. Trustworthy evaluation also requires distinguishing agent failures from errors introduced by the infrastructure, harness integrations, user simulators, or verifiers. We present MultiVerse, a benchmark for cross-service delegation that simulates 35 real-world services with 809 tools in a self-contained sandbox. Its tasks include behavioral instructions and multi-turn settings that test whether agents seek missing information from a reticent user simulator. We compare nine proprietary and three open-weight models on the same tasks under one bare harness (a simple loop) and four end-user harnesses. The strongest model-harness pair achieves a mean success rate of 70.0%, compared with 52.4% with an open-weight model. Instruction-following weaknesses differ across constraints and models. Agents struggle to obtain user-held information: in the multi-turn setting, 29.5% of attempts end without the agent consulting the user for information needed to solve the task. No harness is consistently best. On average, end-user harnesses perform nearly identically to the bare harness, despite large gains and losses for particular model-harness-setting combinations. MultiVerse enables the community to reliably test agent improvements in the various aspects that matter in real-world tool use.",
+    "published": "2026-11-27",
+    "authors": [
+      "Sohee Yang",
+      "Selcuk Gun",
+      "Nora Kassner"
+    ],
+    "url": "https://arxiv.org/abs/2611.37957",
+    "pdf": "https://arxiv.org/pdf/2611.37957",
+    "topic": "LLM 应用工程",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "primary_category": "cs.AI",
+    "comment": "Project page: https://multiverse-benchmark.com",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 6,
+    "days_old": 3,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 92.0,
+    "llm_quality": 86.0,
+    "llm_reason": "工具调用基准贴近agent落地，覆盖多harness与真实服务",
+    "title_zh": "MultiVerse：面向框架下真实任务委派的可靠工具使用基准",
+    "abstract_zh": "MultiVerse是跨服务工具使用基准，在沙箱中模拟35项服务、809个工具。任务含行为指令与多轮设置，检验智能体能否向沉默用户索取缺失信息，并比较12个模型在裸框架与4种终端框架下的表现。最佳组合成功率70.0%，开源模型52.4%；29.5%多轮尝试未咨询用户；无框架始终最优。基准可区分基础设施与框架等错误。"
+  },
+  {
+    "id": "2611.37670",
+    "title": "SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy",
+    "abstract": "Skill self-evolution enables large language model (LLM) agents to accumulate reusable procedural knowledge from execution experience without updating parameters. Existing methods either consolidate this experience into a single shared Skill or maintain a library of Skills, each revised with feedback from the tasks that invoke it. Tasks sharing a Skill, however, often fail for different reasons, so each revision mixes unrelated errors and a rule that fixes one error interferes with other tasks. We argue that error categories are the natural unit for organizing and revising Skills, because failures that share an error call for the same correction. Since these errors vary across environments and only surface during execution, we propose SkillACE, which induces an adaptive error taxonomy from observed failures and pairs each category with one fine-grained Skill revised only with that category's failures. Because this pairing persists throughout evolution, the correction for each error accumulates in its own Skill. On four agentic benchmarks, SkillACE outperforms all compared baselines, improving the average score by 11.5 points over using no Skill, and its Skills transfer effectively to other LLMs. These results establish the adaptive error taxonomy as an effective unit for accumulating agent experience.",
+    "published": "2026-11-27",
+    "authors": [
+      "Kangcheng Luo",
+      "Weijia Zhang",
+      "Jue Zhang"
+    ],
+    "url": "https://arxiv.org/abs/2611.37670",
+    "pdf": "https://arxiv.org/pdf/2611.37670",
+    "topic": "LLM 应用工程",
+    "categories": [
+      "cs.CL"
+    ],
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 5,
+    "days_old": 3,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 88.0,
+    "llm_quality": 82.0,
+    "llm_reason": "错误分类驱动agent技能进化，可复现且增益明显",
+    "title_zh": "SkillACE：通过自适应错误分类法的细粒度智能体技能演化",
+    "abstract_zh": "技能自演化使LLM智能体无需更新参数即可积累可复用过程知识。现有方法将经验整合为单一技能或技能库，但共享技能的任务常因不同原因失败，修订会混合无关错误并相互干扰。SkillACE从失败中归纳自适应错误分类，每类配一个仅用该类失败修订的细粒度技能。四个基准上平均较无技能提升11.5分，技能可迁移至其他LLM。"
+  },
+  {
+    "id": "2611.28168",
+    "title": "SecretSifter: A Runtime Secret-Detection Engine for Live Web Traffic",
+    "abstract": "Credentials embedded in client-delivered web artifacts, such as minified JavaScript bundles, webpack chunks, server-side-rendered state objects, and JSON or XML API responses, form a runtime attack surface that repository-time (shift-left) secret scanners do not observe, because the credential enters the served artifact at build time or at runtime, after every source-code gate has passed. This paper presents SecretSifter, an open-source runtime secret-detection engine that inspects live web traffic and reports secret-grade credentials at the point they are delivered to the browser. The engine combines format-anchored and context-gated detection rules, semantic key-name extraction, Shannon-entropy scoring, and dedicated detection of hardcoded CryptoJS/AES material across the full served surface. SecretSifter ships as three editions over one shared detection core: a Burp Suite extension, a Chrome extension, and a standalone Windows and macOS desktop application, with a Bearer-authenticated REST and MCP interface for automation. On a 198-value benchmark of real production client-exposed values (GT-198), the deterministic detection stage reached 79.8% recall at 86.8% precision in default configuration, the highest F1 of any system evaluated. The detection core is released under an open-source (MIT) license, and a de-identified reproducibility bundle and a public synthetic demo target are provided.",
+    "published": "2026-11-20",
+    "authors": [
+      "Hemanth Gorijala"
+    ],
+    "url": "https://arxiv.org/abs/2611.28168",
+    "pdf": "https://arxiv.org/pdf/2611.28168",
+    "topic": "Web 全栈 / 前端工程",
+    "categories": [
+      "cs.SE",
+      "cs.CR"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "Version of record, published open access in SoftwareX under CC BY 4.0. 16 pages",
+    "journal_ref": "SoftwareX 36 (2026) 103087",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 5,
+    "days_old": 10,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 2.0,
+    "llm_relevance": 86.0,
+    "llm_quality": 80.0,
+    "llm_reason": "运行时密钥检测工具开源可落地，评测较完整",
+    "title_zh": "SecretSifter：面向实时Web流量的运行时密钥检测引擎",
+    "abstract_zh": "客户端交付的Web产物中可能嵌入凭据，形成仓库期扫描无法观察的运行时攻击面。SecretSifter开源运行时密钥检测引擎，检查实时Web流量并在凭据送达浏览器时报告。它结合格式锚定与上下文门控规则、语义键名提取、香农熵评分及CryptoJS/AES硬编码检测，提供Burp、Chrome扩展和桌面版及REST/MCP接口。在GT-198基准上默认配置召回79.8%、精确率86.8%，F1最高。检测核心以MIT许可开源。"
+  },
+  {
+    "id": "2611.26312",
+    "title": "Static Analysis Guidance for Secure LLM Code Generation",
+    "abstract": "Static analyzers are cheap and widely deployed, which makes their reports a candidate feedback signal for secure LLM code generation. Existing approaches place the analyzer inside an iterative repair loop with intermediate steps, which is costly and makes it hard to isolate the report's effect on the model. We introduce two strategies that give the finding to the model during generation. When the analyzer raises an alert, generation is rolled back, and the finding is inserted either as a code comment (Comment) or in the user message (Steering). We compare them with two iterative approaches and a control without the analyzer, across three models and three Python benchmarks, and we measure security using each benchmark's oracle. Guidance during generation is cheap and can be effective, at 0.9 to 1.9 times the baseline's output tokens against up to 24.1 times for iterative approaches. With DeepSeek-V4.1-flash on RiskyPy, Steering raises the share of functional and secure programs from 52.5% to 64.4%, close to the best iterative approach (66.2%) while using less than a fifth of the tokens. A per-rule analysis shows that rules with a local fix benefit most, and replacing the XML parser is net-positive on two of the three models. The study also identifies when guidance should not be applied. Analyzers flag at most 5.6% of the functional but insecure programs on SecEvalPlus, leaving little guidance to act on. When a static analysis alert (warning or error) contradicts the task, models tend to follow the analyzer and break the program. The two Qwen2.5 models often fail when the fix requires restructuring the code. These results indicate that static-analysis guidance is worth applying with a capable model, on rules with a local fix, and after filtering alerts that conflict with the task specification.",
+    "published": "2026-11-19",
+    "authors": [
+      "Daniele Lunghi",
+      "Alberick Euraste Djiré",
+      "Zacharie Chenail-Larcher"
+    ],
+    "url": "https://arxiv.org/abs/2611.26312",
+    "pdf": "https://arxiv.org/pdf/2611.26312",
+    "topic": "开发者工具 / 测试 / 工程效率",
+    "categories": [
+      "cs.SE"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 4,
+    "days_old": 11,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 2.0,
+    "llm_relevance": 82.0,
+    "llm_quality": 72.0,
+    "llm_reason": "静态分析告警注入生成阶段，低成本提升AI编码安全",
+    "title_zh": "面向安全LLM代码生成的静态分析引导",
+    "abstract_zh": "本文提出以静态分析反馈引导安全LLM代码生成：警报时回滚，将发现以注释或用户消息注入，并与迭代修复及无分析器基线比较。生成中引导成本低且有效；在RiskyPy上功能且安全程序由52.5%升至64.4%，接近最佳迭代66.2%且token不足其1/5。局部修复规则获益最大；警报冲突或需重构时不宜使用。"
+  }
+]

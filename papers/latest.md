@@ -1,100 +1,100 @@
-# 📚 每周论文精选 · 2026年11月23日
+# 📚 每周论文精选 · 2026年11月30日
 
 > 共 6 篇 · AI 编码 / 编程代理 2 · LLM 应用工程 2 · Web 全栈 / 前端工程 1 · 开发者工具 / 测试 / 工程效率 1
 
-## 1. SWE-Recreation：面向软件复刻的编码智能体基准评测
+## 1. 编码智能体过度编辑多少，为何？仓库级智能体补丁中非必要编辑的实证研究
 
-**[SWE-Recreation: Benchmarking Coding Agents for Software Recreation](https://arxiv.org/abs/2611.26311)**
+**[How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches](https://arxiv.org/abs/2611.34875)**
 
-AI 编码 / 编程代理 · 2026-11-19 · 🆕 新论文 · cs.SE
+AI 编码 / 编程代理 · 2026-11-25 · 🆕 新论文 · cs.SE / cs.AI
 
-现有智能体多被直接告知目标。本文提出：智能体仅凭渲染像素与指针键盘操作，在无法访问DOM、源码或日志时理解陌生软件并重建。构建含54个真实应用（28个网站、26个安卓应用）与1446条隐藏需求的基准，以像素证据评判有状态工作流。五个前沿系统最高仅达0.530加权保真度和22.9%完全复现率。
+智能体补丁大于开发者补丁，但大小不能说明额外编辑是否必要、类型与来源。提出DRA，将补丁块追溯至写入步骤并回退重跑测试判定必要性。分析18个模型在SWE-bench与DeepSWE上的7660条轨迹。智能体代码必要性与开发者相当；SWE-bench上约11%代码单元仍非必要，89%改变行为。建议基准报告代码必要性并采用框架级剪枝。
 
-💡 agent仅凭像素复刻真实应用，贴合Web开发与agent评测，开源
+💡 大规模实证拆解agent多余改动，直接指导编程agent补丁质量优化
 
-✍️ Zhiyao Xu、Zhanjie Ding、Hongyao Yu
+✍️ Aakash Goel、Benjamin Steenhoek、Yu Hu
 
-[arXiv:2611.26311](https://arxiv.org/abs/2611.26311) · [PDF](https://arxiv.org/pdf/2611.26311)
-
----
-
-## 2. 刻画与检测编码智能体的不忠实工作报告
-
-**[Characterizing and Detecting Unfaithful Work Reports by Coding Agents](https://arxiv.org/abs/2611.25760)**
-
-AI 编码 / 编程代理 · 2026-11-19 · 🆕 新论文 · cs.SE / cs.AI
-
-编码智能体的工作报告常成为变更与结论的主要依据，虚假或无依据声明会带来错误保证。基于SWE-chat真实对话，我们识别出四类十一子型不忠实报告，以夸大任务成功最常见；435份报告中37.24%至少含一项不忠实声明。提出FaithDetector，在自然采样报告上macro-F1达93.06%，较基线高约13个百分点。
-
-💡 编码 agent 虚假工作汇报的实证与检测，直接可落到 agent 可信度校验
-
-✍️ Wenhao Yang、Runzhi He、Minghui Zhou
-
-[arXiv:2611.25760](https://arxiv.org/abs/2611.25760) · [PDF](https://arxiv.org/pdf/2611.25760)
+[arXiv:2611.34875](https://arxiv.org/abs/2611.34875) · [PDF](https://arxiv.org/pdf/2611.34875)
 
 ---
 
-## 3. Epistemic Guard：面向工具使用型自主智能体的进程外MCP回执代理、轮次后文本监督与来源门控记忆
+## 2. 并行子智能体何时对编码有效？面向仓库构建的实证研究
 
-**[Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents](https://arxiv.org/abs/2611.27095)**
+**[When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction](https://arxiv.org/abs/2611.33893)**
 
-LLM 应用工程 · 2026-11-20 · 🆕 新论文 · cs.SE / cs.AI / cs.CR
+AI 编码 / 编程代理 · 2026-11-25 · 🆕 新论文 · cs.MA / cs.AI
 
-针对MCP智能体的动作捏造、来源崩塌与回声放大三类验证缺口，提出开源进程外回执代理epistemic-guard（15模块，0 MiB GPU显存），实现进程外Ed25519签名、RFC 6962 Merkle日志与AER-1回执、CPU端轮次后文本核查、七类来源门控记忆与RAG镜像折叠。一致性测试拒绝100%篡改回执并阻止100%未授权记忆写入；250条轨迹准确率93.2%，中位延迟17.9 ms，较12B–14B GPU评判器高6.4–6.8分且快4.26–4.5倍。
+研究主智能体委派并行子智能体在仓库构建任务中的效果。在NL2Repo与ProgramBench上按等时间、等成本比较并做干预分析。随机任务中并行子智能体仅提升隐藏测试通过率约1–5个百分点，成本最高达3.8倍。困难任务收益较大，机制为自检、新上下文与模块化：提示先探测参考程序、定期新会话或模块化代码可复现收益。否则主要增加成本。
 
-💡 MCP回执代理与溯源记忆，开源可直接用于agent工具链
+💡 量化并行子agent的成本收益与替代机制，可直接指导agent架构设计
 
-✍️ Sean Maxwell
+✍️ Zhiheng Lyu、Chengyu Yin、Lingming Zhang
 
-[arXiv:2611.27095](https://arxiv.org/abs/2611.27095) · [PDF](https://arxiv.org/pdf/2611.27095)
-
----
-
-## 4. CoEvoBench：LLM能否驱动智能体系统的递归协同演化？
-
-**[CoEvoBench: Can LLMs Drive Recursive Co-Evolution of Agentic Systems?](https://arxiv.org/abs/2611.27116)**
-
-LLM 应用工程 · 2026-11-20 · 🆕 新论文 · cs.AI
-
-LLM智能体性能取决于模型与承载框架（harness）。CoEvoBench让LLM作为研究者，在五个智能体领域内于24小时预算中联合改进目标智能体的模型与harness，并以独立测试任务评分。五个前沿研究者中最强者缩小了与指令微调参考系统逾五分之四的差距；协同演化在交互任务上成功，但在长程编码上鲜有成功，表明当前LLM能完成强首次改进，却难以把改进系统的反馈转化为下一轮提升。
-
-💡 模型与harness协同进化基准，含代码，贴合agent研发
-
-✍️ Chuan Xiao、Baojie Wang、Haizhao Fan
-
-[arXiv:2611.27116](https://arxiv.org/abs/2611.27116) · [PDF](https://arxiv.org/pdf/2611.27116)
+[arXiv:2611.33893](https://arxiv.org/abs/2611.33893) · [PDF](https://arxiv.org/pdf/2611.33893)
 
 ---
 
-## 5. TideCache：具备透明缓存管理与逐层流式传输的高效混合LLM服务
+## 3. MultiVerse：面向框架下真实任务委派的可靠工具使用基准
 
-**[TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming](https://arxiv.org/abs/2611.26619)**
+**[MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](https://arxiv.org/abs/2611.37957)**
 
-Web 全栈 / 前端工程 · 2026-11-19 · 🆕 新论文 · cs.DC / cs.LG
+LLM 应用工程 · 2026-11-27 · 🆕 新论文 · cs.AI / cs.CL
 
-混合架构中全局注意力层与有界状态层形成异构缓存。TideCache以透明缓存池在固定虚拟地址下重分配物理页，以缓存流式器利用有界状态层计算区间预取下一全局注意力层前缀并与计算重叠，生成KV仍驻留，并由请求调度器选择驻留或流式执行。基于SGLang在GB300与GH200七种配置上，最多完成2.04倍智能体轮次，P50每token延迟降低20%–59%，P50 TTFT提升1.40–3.05倍。
+MultiVerse是跨服务工具使用基准，在沙箱中模拟35项服务、809个工具。任务含行为指令与多轮设置，检验智能体能否向沉默用户索取缺失信息，并比较12个模型在裸框架与4种终端框架下的表现。最佳组合成功率70.0%，开源模型52.4%；29.5%多轮尝试未咨询用户；无框架始终最优。基准可区分基础设施与框架等错误。
 
-💡 面向agent负载的LLM缓存与流式调度，可提升TTFT，但偏底层系统，落地门槛高。
+💡 工具调用基准贴近agent落地，覆盖多harness与真实服务
 
-✍️ Jinbin Luo、Xiaozhe Yao、Shang Yang
+✍️ Sohee Yang、Selcuk Gun、Nora Kassner
 
-[arXiv:2611.26619](https://arxiv.org/abs/2611.26619) · [PDF](https://arxiv.org/pdf/2611.26619)
+[arXiv:2611.37957](https://arxiv.org/abs/2611.37957) · [PDF](https://arxiv.org/pdf/2611.37957)
 
 ---
 
-## 6. KG-AST：面向低成本 CI/CD 的预算化测试选择与 AI 缺陷审查
+## 4. SkillACE：通过自适应错误分类法的细粒度智能体技能演化
 
-**[KG-AST for Cheaper CI/CD: Budgeted Test Selection and AI Bug Review](https://arxiv.org/abs/2611.06950)**
+**[SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy](https://arxiv.org/abs/2611.37670)**
 
-开发者工具 / 测试 / 工程效率 · 2026-11-03 · 🆕 新论文 · cs.SE / cs.AI
+LLM 应用工程 · 2026-11-27 · 🆕 新论文 · cs.CL
 
-KG-AST 依据 git 历史与代码图特征评估提交风险，重型测试和 AI 审查优先处理高风险提交，AI 仅接收变更邻域图切片。在 11 种语言、155 个项目中，最高风险 20% 提交覆盖 49–64% 的缺陷提交，优于随机 20% 与最大变更 40–55%，均领先 3.8–13.2 个百分点。20 个 Java 项目覆盖 64.6%，19/20 胜出，约 12 个训练项目足够。AI 仅看 diff 发现 26%，加图上下文 32%；静态调用图选择器运行约 8% 测试并覆盖 85% 修复测试。Poincaré 无增益；标签有噪声。
+技能自演化使LLM智能体无需更新参数即可积累可复用过程知识。现有方法将经验整合为单一技能或技能库，但共享技能的任务常因不同原因失败，修订会混合无关错误并相互干扰。SkillACE从失败中归纳自适应错误分类，每类配一个仅用该类失败修订的细粒度技能。四个基准上平均较无技能提升11.5分，技能可迁移至其他LLM。
 
-💡 按风险选测试与AI评审预算分配，155项目跨11语言，效果与成本清晰。
+💡 错误分类驱动agent技能进化，可复现且增益明显
 
-✍️ Henry Yeung
+✍️ Kangcheng Luo、Weijia Zhang、Jue Zhang
 
-[arXiv:2611.06950](https://arxiv.org/abs/2611.06950) · [PDF](https://arxiv.org/pdf/2611.06950)
+[arXiv:2611.37670](https://arxiv.org/abs/2611.37670) · [PDF](https://arxiv.org/pdf/2611.37670)
+
+---
+
+## 5. SecretSifter：面向实时Web流量的运行时密钥检测引擎
+
+**[SecretSifter: A Runtime Secret-Detection Engine for Live Web Traffic](https://arxiv.org/abs/2611.28168)**
+
+Web 全栈 / 前端工程 · 2026-11-20 · 🆕 新论文 · cs.SE / cs.CR
+
+客户端交付的Web产物中可能嵌入凭据，形成仓库期扫描无法观察的运行时攻击面。SecretSifter开源运行时密钥检测引擎，检查实时Web流量并在凭据送达浏览器时报告。它结合格式锚定与上下文门控规则、语义键名提取、香农熵评分及CryptoJS/AES硬编码检测，提供Burp、Chrome扩展和桌面版及REST/MCP接口。在GT-198基准上默认配置召回79.8%、精确率86.8%，F1最高。检测核心以MIT许可开源。
+
+💡 运行时密钥检测工具开源可落地，评测较完整
+
+✍️ Hemanth Gorijala
+
+[arXiv:2611.28168](https://arxiv.org/abs/2611.28168) · [PDF](https://arxiv.org/pdf/2611.28168)
+
+---
+
+## 6. 面向安全LLM代码生成的静态分析引导
+
+**[Static Analysis Guidance for Secure LLM Code Generation](https://arxiv.org/abs/2611.26312)**
+
+开发者工具 / 测试 / 工程效率 · 2026-11-19 · 🆕 新论文 · cs.SE
+
+本文提出以静态分析反馈引导安全LLM代码生成：警报时回滚，将发现以注释或用户消息注入，并与迭代修复及无分析器基线比较。生成中引导成本低且有效；在RiskyPy上功能且安全程序由52.5%升至64.4%，接近最佳迭代66.2%且token不足其1/5。局部修复规则获益最大；警报冲突或需重构时不宜使用。
+
+💡 静态分析告警注入生成阶段，低成本提升AI编码安全
+
+✍️ Daniele Lunghi、Alberick Euraste Djiré、Zacharie Chenail-Larcher
+
+[arXiv:2611.26312](https://arxiv.org/abs/2611.26312) · [PDF](https://arxiv.org/pdf/2611.26312)
 
 ---
 
