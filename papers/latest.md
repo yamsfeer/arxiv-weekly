@@ -1,100 +1,100 @@
-# 📚 每周论文精选 · 2026年11月30日
+# 📚 每周论文精选 · 2026年12月7日
 
 > 共 6 篇 · AI 编码 / 编程代理 2 · LLM 应用工程 2 · Web 全栈 / 前端工程 1 · 开发者工具 / 测试 / 工程效率 1
 
-## 1. 编码智能体过度编辑多少，为何？仓库级智能体补丁中非必要编辑的实证研究
+## 1. 不要过度工程化：AI 编程智能体编写了过多代码，简短提示即可减少
 
-**[How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches](https://arxiv.org/abs/2611.34875)**
+**[Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It](https://arxiv.org/abs/2612.04613)**
 
-AI 编码 / 编程代理 · 2026-11-25 · 🆕 新论文 · cs.SE / cs.AI
+AI 编码 / 编程代理 · 2026-12-02 · 🆕 新论文 · cs.SE / cs.AI / cs.CL
 
-智能体补丁大于开发者补丁，但大小不能说明额外编辑是否必要、类型与来源。提出DRA，将补丁块追溯至写入步骤并回退重跑测试判定必要性。分析18个模型在SWE-bench与DeepSWE上的7660条轨迹。智能体代码必要性与开发者相当；SWE-bench上约11%代码单元仍非必要，89%改变行为。建议基准报告代码必要性并采用框架级剪枝。
+将智能体生成远超需求的代码、测试、文档与重构定义为过度工程，提出 OES 指标。基于 SWE-bench Verified 的 6790 个智能体—任务对，发现该现象普遍；补丁规模为参考解 1–1.5 倍时解决率最高。简短系统提示要求最小改动、勿增测试文档等，使 14 个模型中 13 个平均 OES 降 40%，主要减少无关文件与测试代码编辑，部分输入 token 降 42%；其他基准 OES 亦降，总体解决率无显著变化。
 
-💡 大规模实证拆解agent多余改动，直接指导编程agent补丁质量优化
+💡 一句提示抑制过度工程，14模型验证，立即可用于agent提示
 
-✍️ Aakash Goel、Benjamin Steenhoek、Yu Hu
+✍️ Jay Desai、Fanyou Wu、Srinivasan H. Sengamedu
 
-[arXiv:2611.34875](https://arxiv.org/abs/2611.34875) · [PDF](https://arxiv.org/pdf/2611.34875)
-
----
-
-## 2. 并行子智能体何时对编码有效？面向仓库构建的实证研究
-
-**[When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction](https://arxiv.org/abs/2611.33893)**
-
-AI 编码 / 编程代理 · 2026-11-25 · 🆕 新论文 · cs.MA / cs.AI
-
-研究主智能体委派并行子智能体在仓库构建任务中的效果。在NL2Repo与ProgramBench上按等时间、等成本比较并做干预分析。随机任务中并行子智能体仅提升隐藏测试通过率约1–5个百分点，成本最高达3.8倍。困难任务收益较大，机制为自检、新上下文与模块化：提示先探测参考程序、定期新会话或模块化代码可复现收益。否则主要增加成本。
-
-💡 量化并行子agent的成本收益与替代机制，可直接指导agent架构设计
-
-✍️ Zhiheng Lyu、Chengyu Yin、Lingming Zhang
-
-[arXiv:2611.33893](https://arxiv.org/abs/2611.33893) · [PDF](https://arxiv.org/pdf/2611.33893)
+[arXiv:2612.04613](https://arxiv.org/abs/2612.04613) · [PDF](https://arxiv.org/pdf/2612.04613)
 
 ---
 
-## 3. MultiVerse：面向框架下真实任务委派的可靠工具使用基准
+## 2. HarnessTax：运行框架对编程智能体有多重要？
 
-**[MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](https://arxiv.org/abs/2611.37957)**
+**[HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657)**
 
-LLM 应用工程 · 2026-11-27 · 🆕 新论文 · cs.AI / cs.CL
+AI 编码 / 编程代理 · 2026-12-03 · 📊 被引 1 次（高影响 1） · cs.AI / cs.LG / cs.SE
 
-MultiVerse是跨服务工具使用基准，在沙箱中模拟35项服务、809个工具。任务含行为指令与多轮设置，检验智能体能否向沉默用户索取缺失信息，并比较12个模型在裸框架与4种终端框架下的表现。最佳组合成功率70.0%，开源模型52.4%；29.5%多轮尝试未咨询用户；无框架始终最优。基准可区分基础设施与框架等错误。
+系统研究编程智能体框架及组件对成本与成功率的影响。在四基准上评估 8 模型、3 框架，发现固定模型时框架对成功率影响小、对成本影响大，称为“框架税”。如 Claude Code 成本为 Pi 的 2.1 倍，成功率无显著差异；仅四工具的 Pi 位于成本—成功帕累托前沿。额外成本主要来自重复发送的系统提示、工具定义和上下文；启用 Codex 子智能体使成本增至 3 倍而成功率未升。
 
-💡 工具调用基准贴近agent落地，覆盖多harness与真实服务
+💡 系统量化harness成本差异，做agent工具者必读，结论可直接用
 
-✍️ Sohee Yang、Selcuk Gun、Nora Kassner
+✍️ Melissa Z. Pan、Shuo Yang、Negar Arabzadeh
 
-[arXiv:2611.37957](https://arxiv.org/abs/2611.37957) · [PDF](https://arxiv.org/pdf/2611.37957)
-
----
-
-## 4. SkillACE：通过自适应错误分类法的细粒度智能体技能演化
-
-**[SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy](https://arxiv.org/abs/2611.37670)**
-
-LLM 应用工程 · 2026-11-27 · 🆕 新论文 · cs.CL
-
-技能自演化使LLM智能体无需更新参数即可积累可复用过程知识。现有方法将经验整合为单一技能或技能库，但共享技能的任务常因不同原因失败，修订会混合无关错误并相互干扰。SkillACE从失败中归纳自适应错误分类，每类配一个仅用该类失败修订的细粒度技能。四个基准上平均较无技能提升11.5分，技能可迁移至其他LLM。
-
-💡 错误分类驱动agent技能进化，可复现且增益明显
-
-✍️ Kangcheng Luo、Weijia Zhang、Jue Zhang
-
-[arXiv:2611.37670](https://arxiv.org/abs/2611.37670) · [PDF](https://arxiv.org/pdf/2611.37670)
+[arXiv:2612.05657](https://arxiv.org/abs/2612.05657) · [PDF](https://arxiv.org/pdf/2612.05657)
 
 ---
 
-## 5. SecretSifter：面向实时Web流量的运行时密钥检测引擎
+## 3. 我们究竟在测量什么？面向智能体基准的框架敏感性审计（HSA）
 
-**[SecretSifter: A Runtime Secret-Detection Engine for Live Web Traffic](https://arxiv.org/abs/2611.28168)**
+**[What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks](https://arxiv.org/abs/2612.06911)**
 
-Web 全栈 / 前端工程 · 2026-11-20 · 🆕 新论文 · cs.SE / cs.CR
+LLM 应用工程 · 2026-12-04 · 🆕 新论文 · cs.AI
 
-客户端交付的Web产物中可能嵌入凭据，形成仓库期扫描无法观察的运行时攻击面。SecretSifter开源运行时密钥检测引擎，检查实时Web流量并在凭据送达浏览器时报告。它结合格式锚定与上下文门控规则、语义键名提取、香农熵评分及CryptoJS/AES硬编码检测，提供Burp、Chrome扩展和桌面版及REST/MCP接口。在GT-198基准上默认配置召回79.8%、精确率86.8%，F1最高。检测核心以MIT许可开源。
+智能体常由单一框架下的任务成功率（TSR）评判。提出框架敏感性审计（HSA），逐次改变一个框架设置（七类 19 项），并考察 TSR 及路由、依据、验证、恢复行为。在 SOP-Bench 上测试 5 族 11 个模型，效应因模型而异：真实工具后加 30 个相似工具可使 TSR 降达 9 个百分点，打乱后达 24 个百分点。智能体常在不可知字段填值；简短重查询规则可挽回 57–70% 因空结果损失的成功率，弃权选项减少自信错答。
 
-💡 运行时密钥检测工具开源可落地，评测较完整
+💡 系统性审计agent脚手架设置对成功率影响，工程落地价值高
 
-✍️ Hemanth Gorijala
+✍️ Rohith Nama、Sai Muralidhar Jayanti、Mohammad Rostami
 
-[arXiv:2611.28168](https://arxiv.org/abs/2611.28168) · [PDF](https://arxiv.org/pdf/2611.28168)
+[arXiv:2612.06911](https://arxiv.org/abs/2612.06911) · [PDF](https://arxiv.org/pdf/2612.06911)
 
 ---
 
-## 6. 面向安全LLM代码生成的静态分析引导
+## 4. EdgeVDB：面向亚毫秒级端侧 RAG 的 324 KB 向量数据库
 
-**[Static Analysis Guidance for Secure LLM Code Generation](https://arxiv.org/abs/2611.26312)**
+**[EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG](https://arxiv.org/abs/2612.07423)**
 
-开发者工具 / 测试 / 工程效率 · 2026-11-19 · 🆕 新论文 · cs.SE
+LLM 应用工程 · 2026-12-04 · 🆕 新论文 · cs.DB / cs.AI / cs.IR
 
-本文提出以静态分析反馈引导安全LLM代码生成：警报时回滚，将发现以注释或用户消息注入，并与迭代修复及无分析器基线比较。生成中引导成本低且有效；在RiskyPy上功能且安全程序由52.5%升至64.4%，接近最佳迭代66.2%且token不足其1/5。局部修复规则获益最大；警报冲突或需重构时不宜使用。
+提出 EdgeVDB，一个 324 KB 开源嵌入式向量数据库，C++17 实现并具统一 C 接口，集成 HNSW、BM25 和设备间复制。在四款 Android 设备、57,638 个句向量上，以 0.994 recall@10 实现最快检索：旗舰机查询中位 0.48 ms，中端机 0.61–0.72 ms，比 hnswlib/zvec 快 1.7–2.3 倍，比 sqlite-vec 快约两个数量级。并指出仅按距离裁剪 HNSW 邻居会丢失长程链接，提出每节点一字节的低内存多样化方法。
 
-💡 静态分析告警注入生成阶段，低成本提升AI编码安全
+💡 开源嵌入式向量库，端侧RAG实测数据齐全可直接用
 
-✍️ Daniele Lunghi、Alberick Euraste Djiré、Zacharie Chenail-Larcher
+✍️ Jigyansha Jeevan Rout、Amlan Anurag
 
-[arXiv:2611.26312](https://arxiv.org/abs/2611.26312) · [PDF](https://arxiv.org/pdf/2611.26312)
+[arXiv:2612.07423](https://arxiv.org/abs/2612.07423) · [PDF](https://arxiv.org/pdf/2612.07423)
+
+---
+
+## 5. BRIEF：面向基于大语言模型的程序修复的证据评估修复意图接口
+
+**[BRIEF: An Evidence-Assessed Repair-Intent Interface for LLM-Based Program Repair](https://arxiv.org/abs/2611.38455)**
+
+Web 全栈 / 前端工程 · 2026-11-28 · 📊 被引 1 次 · cs.SE / cs.AI
+
+针对 LLM 程序修复意图难复用难评估的问题，提出 BRIEF：将文档、失败测试与代码上下文综合为结构化修复计划，评估器依据证据审核并精炼，仅将接受计划传给后端。在 Defects4J 的 835 个缺陷、两后端和两 LLM 上，四种配置正确修复数增加 117–197（相对提升 60.9%–333.9%），并修复 86–206 个基线无合理补丁的缺陷。结构化计划与评估精炼进一步提升修复数；多数配置成本下降，迭代均减少。
+
+💡 外部化修复意图接口，可与自建代码修复工具直接结合
+
+✍️ Yi Su、Zhenghang Zhao、Wei Cheng
+
+[arXiv:2611.38455](https://arxiv.org/abs/2611.38455) · [PDF](https://arxiv.org/pdf/2611.38455)
+
+---
+
+## 6. AI代码审查员需要多少努力？来自Claude 5.5模型在貌似合理但错误补丁上的证据
+
+**[How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches](https://arxiv.org/abs/2611.33639)**
+
+开发者工具 / 测试 / 工程效率 · 2026-11-25 · 🆕 新论文 · cs.AI / cs.LG / cs.SE
+
+AI代码审查可用努力档位权衡成本与审慎。Claude 5.5三款模型以低、中、高努力审查90个Django补丁（强化测试下55错、35对）。各模型高努力均比低努力少接受错误补丁；Opus中档在15个百分点内非劣于高档且省20%，Sonnet与Haiku中档更省但未证非劣。无档位构成强门控，均至少接受45%错误补丁。
+
+💡 量化 AI 审查所需算力与漏检权衡，预注册且有数据
+
+✍️ Zax Shen、Hanling Zhang、Zixu Wang
+
+[arXiv:2611.33639](https://arxiv.org/abs/2611.33639) · [PDF](https://arxiv.org/pdf/2611.33639)
 
 ---
 

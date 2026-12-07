@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>论文精读 · 2026-12-07</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fffdf9; --ink:#1f1e1c; --muted:#6f6a62;
+  --line:#e7e1d6; --accent:#c96442; --accent-soft:#f8ede7; --soft:#f3efe7;
+  --serif:"Tiempos Text","Iowan Old Style",Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.shell{max-width:1080px;margin:0 auto;padding:44px 24px 96px;display:grid;grid-template-columns:252px minmax(0,1fr);gap:64px;align-items:start}
+
+/* 左侧目录 */
+.sidebar{position:sticky;top:36px}
+.brand{display:inline-block;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.side-date{font-family:var(--serif);font-size:19px;line-height:1.4;margin:10px 0 4px}
+.side-count{color:var(--muted);font-size:13px;margin:0 0 22px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 10px 9px 8px;border-radius:9px;text-decoration:none;color:#4d4942;font-size:13.5px;line-height:1.45;border-left:2px solid transparent;transition:background .15s,color .15s}
+.nav a:hover{background:var(--soft)}
+.nav a .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.nav a .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nav a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent)}
+.nav a.active .n{color:var(--accent)}
+.side-foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.side-foot a{color:var(--muted);text-decoration:none}
+.side-foot a:hover{color:var(--accent)}
+
+/* 顶部栏（移动端） */
+.topbar{display:none;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,245,240,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px var(--sans)}
+.topbar-title{font-family:var(--serif);font-size:15px;color:#3d3933}
+.overlay{display:none;position:fixed;inset:0;background:rgba(31,30,28,.32);z-index:20}
+.overlay.show{display:block}
+
+/* 内容 */
+.hero{padding:2px 2px 10px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.2;letter-spacing:-.015em;margin:6px 0 10px}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 32px 24px;margin:28px 0 0;box-shadow:0 1px 2px rgba(60,50,35,.04),0 8px 24px -18px rgba(60,50,35,.22);scroll-margin-top:76px}
+.kicker{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:12px}
+.badge{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-weight:600;font-size:11.5px}
+.date{font-variant-numeric:tabular-nums}
+.paper h2{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.38;letter-spacing:-.01em;margin:12px 0 6px}
+.en{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}
+.one-liner{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 16px;font-size:17.5px;line-height:1.75;margin:0 0 4px}
+.one-liner b,.takeaway b{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+section{margin:22px 0 0}
+section h3{font:600 11.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+section p{margin:0;font-size:16.5px;line-height:1.85}
+.result{font-weight:500}
+.terms dl{margin:0;display:grid;gap:10px}
+.term{display:grid;grid-template-columns:118px 1fr;gap:14px;font-size:15.5px;line-height:1.7}
+.term dt{font-weight:600;color:#3d3933}
+.term dd{margin:0;color:#5a554d}
+.takeaway{margin:24px 0 0;padding:14px 16px;border:1px solid #e3d9c8;border-radius:12px;background:var(--soft);font-size:16px;line-height:1.75}
+.checks{margin:4px 0 0;padding-left:20px;font-size:16px;line-height:1.8}
+.checks li{margin:3px 0}
+details{margin:22px 0 0;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+details summary{cursor:pointer;font-weight:600;color:#5a554d}
+details p{margin:10px 0 0;line-height:1.8}
+.paper-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.reading{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.links{margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.links a{display:inline-block;text-decoration:none;font:600 13px var(--sans);color:var(--accent);border:1px solid #e6cdc2;background:#fff;border-radius:999px;padding:7px 14px}
+.links a:hover{background:var(--accent-soft)}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin:36px 0 0}
+.foot a{color:var(--muted)}
+.issue-list{list-style:none;padding:0;margin:28px 0 0}
+.issue-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px}
+.issue-list a{color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:600;font-size:18px}
+.issue-list .meta{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-family:var(--sans)}
+
+@media (max-width:1023px){
+  .shell{display:block;padding:0 16px 72px}
+  .topbar{display:flex}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:84%;max-width:330px;background:var(--card);border-right:1px solid var(--line);padding:22px 18px;overflow:auto;z-index:25;transform:translateX(-104%);transition:transform .22s ease;box-shadow:0 0 40px rgba(60,50,35,.14)}
+  .sidebar.open{transform:none}
+  .hero{padding:22px 2px 6px}
+  .hero h1{font-size:30px}
+  .paper{padding:22px 20px 18px;border-radius:16px;margin-top:22px}
+  .paper h2{font-size:21px}
+  .term{grid-template-columns:96px 1fr;gap:10px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#151412;--card:#1d1b18;--ink:#ece7df;--muted:#a19a8f;--line:#2e2a24;--accent-soft:#3a2822;--soft:#24211c}
+  .topbar{background:rgba(21,20,18,.92)}
+  .nav a{color:#b9b1a5}
+  .nav a.active{color:#e08a68}
+  .term dt{color:#ddd6ca}
+  .term dd{color:#b9b1a5}
+  .reading,details summary{color:#b9b1a5}
+  .links a{background:transparent;border-color:#4a352c}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="打开目录">☰ 目录</button>
+  <span class="topbar-title">2026 / 12 / 07</span>
+</header>
+<div class="overlay"></div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="../">Weekly Papers</a>
+    <p class="side-date">2026 / 12 / 07</p>
+    <p class="side-count">6 篇 · AI 编码 / 编程代理 · LLM 应用工程 · Web 全栈 / 前端工程 · 开发者工具 / 测试 / 工程效率</p>
+    <nav class="nav"><a href="#p1"><span class="n">01</span><span class="t">不要过度工程化：AI 编程智能体编写了过多代码，简…</span></a><a href="#p2"><span class="n">02</span><span class="t">HarnessTax：运行框架对编程智能体有多重要？</span></a><a href="#p3"><span class="n">03</span><span class="t">我们究竟在测量什么？面向智能体基准的框架敏感性审计…</span></a><a href="#p4"><span class="n">04</span><span class="t">EdgeVDB：面向亚毫秒级端侧 RAG 的 32…</span></a><a href="#p5"><span class="n">05</span><span class="t">BRIEF：面向基于大语言模型的程序修复的证据评估…</span></a><a href="#p6"><span class="n">06</span><span class="t">AI代码审查员需要多少努力？来自Claude 5.…</span></a></nav>
+    <div class="side-foot"><a href="../">← 往期</a></div>
+  </aside>
+  <main class="content">
+    <div class="hero">
+      <h1>6 篇值得看的论文</h1>
+      <p>先看人话版，再决定要不要读原文。</p>
+    </div>
+    
+<article class="paper" id="p1">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">1</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-12-02</span></div>
+    <h2>不要过度工程化：AI 编程智能体编写了过多代码，简短提示即可减少</h2>
+    <p class="en">Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>短 system prompt 让 AI 编程 agent 少写 40% 多余代码，通过率无显著变化</div>
+
+  <section><h3>它要解决什么</h3><p>AI 编程 agent 经常给出能通过测试、但代码量远超所需的补丁：多加测试、文档、重构和防御性代码。现有评测只看通过率，这些多余代码在指标上完全看不出来，却要人来 review 和维护。</p></section>
+  <section><h3>为什么值得读</h3><p>读者在用 agent 写代码、也在做 agent 产品，每天都在接收这种多出来的 diff。这篇给出的办法只是改 system prompt，不训练、不换架构，可以直接搬进自己的工具。</p></section>
+  <section><h3>怎么做的</h3><p>作者先把「过度工程」量化为过度工程分（OES）：agent 补丁改动行数除以人工参考补丁的改动行数。再把 agent 改的行拆成两类：落在参考补丁改过的文件里的行，和落在其他文件里的行，用来看它有没有乱改地方。然后在 system prompt 前面加三句话：只做解决问题的最小改动，不要加测试、文档、类型标注、错误处理或重构，除非任务明确要求。类比：像跟装修师傅说只补漏水那一处，别顺手把整个厨房重刷一遍。这个约束主要靠让 agent 不去碰参考补丁没改的文件来起作用，被砍掉的大部分是没人要的测试代码。</p></section>
+  <section><h3>关键结果</h3><p class="result">14 个模型、7 家供应商上，平均 OES 降 40%（每模型中位降 43%，14 个里 13 个下降），超过参考两倍的补丁占比从 23.3% 降到 9.1%。输入 token 每任务最多降 42%，汇总解决率变化 +0.6 个百分点，不显著（McNemar p=0.17）。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>过度工程分（OES）</dt><dd>agent 的补丁改了多少行，除以人工标准答案改了多少行。</dd></div><div class="term"><dt>SWE-bench Verified</dt><dd>500 道真实 GitHub issue 的编程题，有测试自动判对错。</dd></div><div class="term"><dt>Goldilocks 区</dt><dd>补丁大小是人工修复的 1 到 1.5 倍，这篇里这种补丁通过率最高。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>在 system prompt 里写死「只做最小改动，别加测试和文档」，就能砍掉大半多余代码，几乎不损正确率。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 有 shell、会自己跑测试吗？如果有，「不要写测试」应改成「不要提交没被要求的测试」。</li><li>我的评测只看 pass/fail 吗？顺手记录补丁改了多少行，就能看出有没有过度工程。</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>将智能体生成远超需求的代码、测试、文档与重构定义为过度工程，提出 OES 指标。基于 SWE-bench Verified 的 6790 个智能体—任务对，发现该现象普遍；补丁规模为参考解 1–1.5 倍时解决率最高。简短系统提示要求最小改动、勿增测试文档等，使 14 个模型中 13 个平均 OES 降 40%，主要减少无关文件与测试代码编辑，部分输入 token 降 42%；其他基准 OES 亦降，总体解决率无显著变化。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可：看 §3.2 的指标定义和 §5.1 的结果表就够，懂 SWE-bench 和 prompt 实验就能读，不需要额外前置理论。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.04613">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.04613">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p2">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">2</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-12-03</span></div>
+    <h2>HarnessTax：运行框架对编程智能体有多重要？</h2>
+    <p class="en">HarnessTax: How Much Does the Harness Matter for Coding Agents?</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>同一模型换个外壳，成功率差不多，成本最多差 5.1 倍。</div>
+
+  <section><h3>它要解决什么</h3><p>跑 coding agent 需要两样东西：模型，和包在模型外面、给它工具、管理上下文的外壳（harness）。大家都知道外壳重要，但没人系统测过外壳里哪些部分真的影响成本和成功率。</p></section>
+  <section><h3>为什么值得读</h3><p>你自己写 agent 时，其实也在做外壳：选工具、写系统提示、决定上下文怎么裁剪。这篇告诉你哪几项只是多花钱、成功率并不涨。</p></section>
+  <section><h3>怎么做的</h3><p>作者固定模型、只换外壳，把 8 个模型分别放进 Claude Code、Codex、开源 Pi 里跑 4 个 benchmark，共 7,092 次运行。每次模型调用的 token 都单独记账，把成本拆成系统提示、累积上下文和输出三块。接着在 Codex 里一次只改一个组件（子代理、工具集、工具输出截断、工具描述），在 Claude Code 里改上下文压缩，做对照实验。它还发现同一个模型在不同外壳里，成功率的标准差只有 1.8 个百分点，而换模型是 15.9 个百分点。类比：同一台发动机装进不同车，跑得一样快，油耗却差一倍，多烧的油来自每次都重搬一遍说明书和工具清单。</p></section>
+  <section><h3>关键结果</h3><p class="result">在成功率相近的 36 组对比里，成本中位数高 1.33 倍，最高 5.1 倍（GPT-5.6 Luna 在 SWE-bench Lite 上，Claude Code 对比 Pi）。Codex 开子代理后，TB2 上成本涨 3.0 倍，成功率没有可检测的提升。Pi 只有 4 个工具，在四项 benchmark 上都落在成本-成功率前沿。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>harness（外壳）</dt><dd>模型外面的那层程序，负责发请求、执行工具调用、保存上下文。</dd></div><div class="term"><dt>子代理（subagent）</dt><dd>主 agent 再开一个 agent 去干子任务，会额外产生很多次模型调用。</dd></div><div class="term"><dt>compaction（上下文压缩）</dt><dd>上下文快满了，就把前面的对话总结成短版本再继续，会丢信息。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>省钱的顺序是先砍掉每次调用都重发的系统提示和用不到的工具定义，别急着上子代理。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你的 agent 每次请求里带了多少条模型根本不会调用的工具定义？</li><li>你加的子代理，是真的提升了通过率，还是只多了调用次数？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>系统研究编程智能体框架及组件对成本与成功率的影响。在四基准上评估 8 模型、3 框架，发现固定模型时框架对成功率影响小、对成本影响大，称为“框架税”。如 Claude Code 成本为 Pi 的 2.1 倍，成功率无显著差异；仅四工具的 Pi 位于成本—成功帕累托前沿。额外成本主要来自重复发送的系统提示、工具定义和上下文；启用 Codex 子智能体使成本增至 3 倍而成功率未升。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，有写过 tool-calling agent 的经验就够，重点看第 3 节实验设计和第 7 节组件拆分。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.05657">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.05657">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p3">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">3</span><span class="badge">LLM 应用工程</span><span class="date">2026-12-04</span></div>
+    <h2>我们究竟在测量什么？面向智能体基准的框架敏感性审计（HSA）</h2>
+    <p class="en">What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>提出 HSA 审计协议：每次只改一个 harness 设置，看任务成功率之外的行为变化。</div>
+
+  <section><h3>它要解决什么</h3><p>agent 的分数通常只报一个任务成功率，而这个分数由模型和包在外面的 harness 一起决定。换一套部署 harness，同一个模型可能就不是同一个 agent 了，但分数上看不出来。</p></section>
+  <section><h3>为什么值得读</h3><p>你在做 agent 和 AI 编程工具时，工具列表、prompt 格式、错误回写方式都是你自己写的，这些选择直接影响成败。这篇给出了一套能照着做的检查清单，帮你在上线前找出脆弱的设置。</p></section>
+  <section><h3>怎么做的</h3><p>先原样重跑一遍没改的 harness，测出成功率自然波动的范围。然后一次只改一个设置，共 19 个改动分 7 类，比如加干扰工具、删 schema 描述、把工具结果变空、注入报错、截断历史。每个改动除了成功率，还读四个行为：调了哪些工具、填的值有没有出处、失败后有没有复检、有没有拿回缺的数据。改动要让成功率超出波动范围才算「有影响」，落在正负 3 个百分点内算「无影响」，其他算「说不清」。类比：像给一辆车做单变量路测，每次只换一个零件，然后同时看圈速、油耗和刹车痕迹，而不是只看圈速。</p></section>
+  <section><h3>关键结果</h3><p class="result">30 个仿冒真工具名和描述的工具混入后，三个模型成功率掉 5.8 到 9.1pp，打乱顺序后掉到 24.3pp。模型把根本无从得知的字段填上占 94% 到 100% 的运行，加了 UNKNOWN 选项后降到 10% 到 14%。一次简短的重查规则能找回 57% 到 70% 因临时空结果丢掉的分数。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>harness（脚手架）</dt><dd>模型外面那圈代码，决定工具怎么列、prompt 怎么拼、结果和报错怎么写回给模型。</dd></div><div class="term"><dt>TSR（任务成功率）</dt><dd>所有任务里最终答案对的比例，一个数字。</dd></div><div class="term"><dt>grounding（接地）</dt><dd>模型写下的每个值，能不能在 prompt 或之前的工具结果里找到出处。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>空结果要显式报错，不要静默返回空记录，否则模型几乎不会重查。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 在工具返回空结果时，是静默通过还是明确标注缺失？</li><li>我的工具列表里有没有名字和描述高度相似的工具，会让模型选错？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>智能体常由单一框架下的任务成功率（TSR）评判。提出框架敏感性审计（HSA），逐次改变一个框架设置（七类 19 项），并考察 TSR 及路由、依据、验证、恢复行为。在 SOP-Bench 上测试 5 族 11 个模型，效应因模型而异：真实工具后加 30 个相似工具可使 TSR 降达 9 个百分点，打乱后达 24 个百分点。智能体常在不可知字段填值；简短重查询规则可挽回 57–70% 因空结果损失的成功率，弃权选项减少自信错答。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：值得扫读全文再精读第 2 节的协议部分，不需要特别的前置知识，只要写过 agent 的工具调用循环。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.06911">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.06911">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p4">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">4</span><span class="badge">LLM 应用工程</span><span class="date">2026-12-04</span></div>
+    <h2>EdgeVDB：面向亚毫秒级端侧 RAG 的 324 KB 向量数据库</h2>
+    <p class="en">EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>324 KB 端上向量库：手机 0.994 召回下每查 0.5 毫秒</div>
+
+  <section><h3>它要解决什么</h3><p>RAG 的检索层通常放在服务器上，但离线助手和「文档不能出设备」的工具必须把检索放到本地。端上同时还要塞下一个语言模型，所以检索库必须小、不用起服务、在手机 CPU 上够快。</p></section>
+  <section><h3>为什么值得读</h3><p>你做 AI agent 和本地工具，端上检索决定它能不能断网跑。它把向量检索、关键词检索、实体图、对象存储打包进一个 324 KB 的库、对外只暴露一个 C 接口，这个接口设计本身也值得抄。</p></section>
+  <section><h3>怎么做的</h3><p>它用 C++17 写成约六千行，对外只有一个 C 接口，Kotlin（JNI）、Swift、Python（ctypes）都调它；Android arm64 的包是 324 KB，作为对比，论文里用的 zvec 是 32.9 MB。核心是 HNSW 图：新节点选邻居时用多样性规则并回填空位，让邻居表永远是满的，所以同样的召回只需要更窄的搜索。论文抓到一个坑：邻居表满了要踢掉一个时，只按距离踢，先被踢掉的正是那些指向远处的长链，图会被切成互不相通的簇，搜索再努力召回也上不去。修法是每个节点多存一个字节，记下前多少个邻居是多样性选出来的，新链只跟这些比较，不用每次重算整张表，构建时间回到只按距离踢的水平。类比：这像修路，只保留最近的邻居等于把跨区高速全拆了，只留小区里的小路，车开得再快也到不了隔壁区。</p></section>
+  <section><h3>关键结果</h3><p class="result">57,638 条真实向量上，0.994 recall@10 时旗舰机（Snapdragon 8 Gen 3）中位延迟 0.48 ms，三台中端机 0.61–0.72 ms；同召回下比 hnswlib 和 zvec 快 1.7–2.3 倍，比暴力扫描快 6–12 倍，比 sqlite-vec 快约两个数量级。构建时间从全量重选的 89 秒回到 55 秒，召回不变。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>HNSW</dt><dd>一种把向量连成多层邻居图、查询时顺图走路找最近邻的索引结构。</dd></div><div class="term"><dt>recall@10</dt><dd>返回的前 10 个结果里，有多少个真的在标准答案的前 10 名中。</dd></div><div class="term"><dt>ef（搜索束宽）</dt><dd>查询时同时保留多少个候选往下走，越大越准也越慢。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>HNSW 建图时按距离裁剪邻居会悄悄毁掉长链，换成一字节的增量多样性维护，召回保住了，构建时间也没涨。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你的数据规模多大、能不能全放内存？论文只跑到 57,638 条，其余场景没测。</li><li>你只需要快检索，还是也要 hybrid 排序和实体图？后两块论文只做了正确性测试，没有效果数据。</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>提出 EdgeVDB，一个 324 KB 开源嵌入式向量数据库，C++17 实现并具统一 C 接口，集成 HNSW、BM25 和设备间复制。在四款 Android 设备、57,638 个句向量上，以 0.994 recall@10 实现最快检索：旗舰机查询中位 0.48 ms，中端机 0.61–0.72 ms，比 hnswlib/zvec 快 1.7–2.3 倍，比 sqlite-vec 快约两个数量级。并指出仅按距离裁剪 HNSW 邻居会丢失长程链接，提出每节点一字节的低内存多样化方法。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看第 4 节的裁剪陷阱和表 3 的设备延迟；懂 HNSW 基本概念和 ANN 召回评测就够了，不需要移动端优化背景。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.07423">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.07423">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p5">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">5</span><span class="badge">Web 全栈 / 前端工程</span><span class="date">2026-11-28</span></div>
+    <h2>BRIEF：面向基于大语言模型的程序修复的证据评估修复意图接口</h2>
+    <p class="en">BRIEF: An Evidence-Assessed Repair-Intent Interface for LLM-Based Program Repair</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>把修复意图抽成一份结构化计划，先审核通过，再交给修复后端</div>
+
+  <section><h3>它要解决什么</h3><p>LLM 修 bug 时能看到代码、注释和测试报错。但它对「到底要修成什么样」的理解一直留在内部推理里，没人能检查。已有的诊断/计划类方法也只是在自己流程里用一次，换个工具就用不了。</p></section>
+  <section><h3>为什么值得读</h3><p>你在写 agent 时也会遇到同一个问题：给模型更多上下文，不等于给出对的上下文。它提出的「先产出结构化中间产物，再独立审核，再交给下游执行」这个模式，可以直接搬到你自己的 agent 设计里。</p></section>
+  <section><h3>怎么做的</h3><p>先用 Evidence Collector 抓三类材料：注释文档、失败测试、代码上下文（包括调用方和被调用方）。再用 Synthesizer 把它们合成一份 Repair Plan，共七个字段：修复意图、文档约束、代码违规点、测试期望、修复规则、目标位置、修复方向。Plan Assessor 对着原始证据检查四件事：有没有依据、目标是否一致、覆盖是否完整、说得够不够具体；不合格就带反馈打回重写，最多 N 轮。只有通过审核的计划才交给后端；若没有计划通过，后端走原流程。类比：先让一个工程师写一页修复方案交给评审，评审签字后才动手改代码。</p></section>
+  <section><h3>关键结果</h3><p class="result">在 17 个 Defects4J 项目的全部 835 个 bug 上，四组「后端×模型」配置多修好 117-197 个 bug，相对提升 60.9%-333.9%。消融实验显示：直接把证据喂给模型，修好 127 个；把同样证据整理成 Repair Plan，修好 216 个（+70.1%）；再加审核与重写，修好 256 个（+18.5%）。四个配置中有三个配置的平均单 bug 成本下降，最多下降 60.1%，修复迭代次数四组全部下降。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>自动程序修复（APR）</dt><dd>让机器自己找到 bug 并生成补丁的技术。</dd></div><div class="term"><dt>后端解耦（backend-decoupled）</dt><dd>这份计划不绑定某一个修复工具，换一个工具也能直接拿来用。</dd></div><div class="term"><dt>消融实验（ablation）</dt><dd>每次去掉一个部件再跑一遍，看这个部件到底贡献了多少。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>比多给模型信息更值钱的是：让它先把意图写成一页人能审的东西，再让另一个角色审核后，才放行执行。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 流程里，模型的中间推理有没有一个独立于执行流程的检查点？</li><li>换一个 agent 或换模型时，我的中间产物能不能原样复用？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>针对 LLM 程序修复意图难复用难评估的问题，提出 BRIEF：将文档、失败测试与代码上下文综合为结构化修复计划，评估器依据证据审核并精炼，仅将接受计划传给后端。在 Defects4J 的 835 个缺陷、两后端和两 LLM 上，四种配置正确修复数增加 117–197（相对提升 60.9%–333.9%），并修复 86–206 个基线无合理补丁的缺陷。结构化计划与评估精炼进一步提升修复数；多数配置成本下降，迭代均减少。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读。只需要 LLM agent 和单元测试的基本认识，方法部分不用逐行读代码细节。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.38455">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.38455">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p6">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">6</span><span class="badge">开发者工具 / 测试 / 工程效率</span><span class="date">2026-11-25</span></div>
+    <h2>AI代码审查员需要多少努力？来自Claude 5.5模型在貌似合理但错误补丁上的证据</h2>
+    <p class="en">How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>让三个 Claude 模型在三档推理力度下审查同一批 90 个补丁：提高推理力度能少放行坏补丁，但没有哪个设置能当好门禁。</div>
+
+  <section><h3>它要解决什么</h3><p>AI agent 写代码比人审得快，团队于是在合并前加一道 AI reviewer。问题是：这道关要花多少推理力度，才能拦住“看着对、其实错”的补丁。</p></section>
+  <section><h3>为什么值得读</h3><p>你在做 agent 和 AI 编程工具，很可能也在 CI 或 PR 流程里加了一道 AI 审查。这篇给出推理力度、成本和漏放率之间的取舍实测数据。</p></section>
+  <section><h3>怎么做的</h3><p>取 90 个 agent 写的 Django 补丁，用加强版测试判出 55 个错、35 个对。Opus、Sonnet、Haiku 三个模型各在 low、medium、high 三档力度下审同一批补丁，共 810 次审查。审查器跑在无网容器里，能读文件、跑 shell、自己写测试，只输出 pass 或 fail。类比：相当于给不同资历的审稿人分配不同的审稿时长，看多给时间能不能多抓出错稿。统计指标是“假成功”（放过错补丁的比例）和“假警报”（误拒对补丁的比例），同时记录 token 成本和耗时。</p></section>
+  <section><h3>关键结果</h3><p class="result">高力度比低力度的假成功率低：Opus 是 .45 对 .67，Sonnet .49 对 .65，Haiku .51 对 .78。Opus 的中力度与高力度相差 .018（95% CI [-.065, .108]），成本低 20%（论文原定目标是 30%）；Haiku 在高力度下每次审查的成本约为 Opus 在中力度下的 8%。但没有任何一个设置能充当严格的过滤机制：每个设置都至少放过了 45% 的错补丁。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>effort（推理力度）</dt><dd>模型的一个开关，让它回答前多花或少花力气，直接决定成本和思考量。</dd></div><div class="term"><dt>false success（假成功）</dt><dd>补丁其实是错的，审查器却放过了它。</dd></div><div class="term"><dt>SWE-ABS</dt><dd>在 SWE-bench 原有测试上加强的测试集，专门抓那些通过原测试、但其实做错了的补丁。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>用 AI reviewer 把合并前的关口，当前只能当提示，不能当硬门禁。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我 CI 里那道 AI 审查，漏放错补丁的比例大概是多少？我量过吗？</li><li>我的测试比 issue 要求更严或更松时，这份结论还成立吗？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>AI代码审查可用努力档位权衡成本与审慎。Claude 5.5三款模型以低、中、高努力审查90个Django补丁（强化测试下55错、35对）。各模型高努力均比低努力少接受错误补丁；Opus中档在15个百分点内非劣于高档且省20%，Sonnet与Haiku中档更省但未证非劣。无档位构成强门控，均至少接受45%错误补丁。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读为主，重点看第 4 节的结果表和成本表；只需懂 SWE-bench 的通过或不通过判定，不需要统计背景。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.33639">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.33639">PDF</a></p>
+  </footer>
+</article>
+    <p class="foot">内容由 LLM 依据论文生成，数字与结论请以原文为准</p>
+  </main>
+</div>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var papers = Array.prototype.slice.call(document.querySelectorAll('.paper'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        links.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    papers.forEach(function (paper) { io.observe(paper); });
+  }
+  if (links.length) links[0].classList.add('active');
+
+  var sidebar = document.querySelector('.sidebar');
+  var overlay = document.querySelector('.overlay');
+  var button = document.querySelector('.menu-btn');
+  function close() {
+    if (!sidebar) return;
+    sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('show');
+  }
+  if (button) {
+    button.addEventListener('click', function () {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    });
+  }
+  if (overlay) overlay.addEventListener('click', close);
+  links.forEach(function (link) { link.addEventListener('click', close); });
+})();
+</script>
+</body>
+</html>
