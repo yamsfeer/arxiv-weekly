@@ -1,0 +1,198 @@
+[
+  {
+    "id": "2612.15434",
+    "title": "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode",
+    "abstract": "Agent benchmarks now report dollars beside accuracy, but cost is usually estimated from token counts and one provider's price list, on one task suite, in one run and one execution order. We compared code mode (programmatic tool calling) against native tool calling across six models from five providers, plus four other open-source harnesses, on two task suites (8,520 planned cells), under a pre-registered protocol. Every request was metered at a gateway that records each provider's usage and cache accounting. On the second suite, code mode was cheaper per task for DeepSeek (-21.8%) and gpt-6-luna (-16.6%); both intervals exclude zero, both survive Holm correction, and a counterbalanced re-run reproduced them. Neither saving appears on batch 1. We use the study to quantify six pitfalls. (1) Token volume is not cost: pricing tokens without cache accounting reverses the sign of the code-mode effect for three of six models. (2) Cache configuration is part of the treatment: moving the cache breakpoint made the same matrix 3.4 times cheaper. (3) Accounting can be missing: on one compatibility endpoint 128.1M input tokens arrived without a cache split, and our own cost tool over-reported spend. (4) Execution order carries cost: one configuration's cost varied 1.75 to 3.82-fold with its slot. (5) Cost without quality misleads: on one model code mode looked 54% dearer per task but was 101% dearer per solved task, because it solved fewer tasks (46 vs 60 of 62). (6) One suite is not enough: two interleaved collections of identical requests differed by 5.3%, and our pre-registered replication on a second suite failed for all four providers. We give a checklist for cost measurement and release the gateway, logs and analysis code.",
+    "published": "2026-12-09",
+    "authors": [
+      "Max Reischl",
+      "Alexander Feurer"
+    ],
+    "url": "https://arxiv.org/abs/2612.15434",
+    "pdf": "https://arxiv.org/pdf/2612.15434",
+    "topic": "AI 编码 / 编程代理",
+    "categories": [
+      "cs.SE"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "23 pages, 4 figures. Code, data and logs: https://github.com/Max6617/agent-cost-pitfalls",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 3,
+    "days_old": 5,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 93.0,
+    "llm_quality": 86.0,
+    "llm_reason": "揭示coding agent成本度量六大陷阱，有代码数据，实用性极强",
+    "title_zh": "衡量编程智能体成本的六大陷阱：来自代码模式跨提供商研究的证据",
+    "abstract_zh": "通过跨五家提供商六种模型的预注册比较，量化代码模式成本测量中的六大陷阱：token量不等于成本、缓存配置属处理条件、计费数据可能缺失、执行顺序影响成本、脱离质量谈成本会误导、单一任务套件不足。研究给出成本测量清单并开源网关、日志与分析代码。"
+  },
+  {
+    "id": "2612.13254",
+    "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+    "abstract": "Coding agents are increasingly expected to build software from scratch, working from a natural language description of the program and making every design decision themselves. A benchmark in this setting should leave the design to the agent and use unit tests to check the correctness of the code. Existing benchmarks for code generation at the repository level include the module layout or the function signature and types in the input document, or check the correctness of a submission against a reference solution. We introduce Spec2Repo to evaluate the ability of language models to generate code for a software repository across 150 tasks in five programming languages from a behavioral specification and an empty workspace. The test suite contains a total of 16,597 test cases to verify the correctness of a submission through the declared public interface alone, checking requirements individually and across components. Grouping the test cases into the 1,962 capabilities in the dataset, we measure model performance on the benchmark using the functional completion rate (FCR), the fraction of capabilities that pass all test cases. A large-scale evaluation of six frontier language models on Spec2Repo tests each model under two agent scaffolds. The best-performing model is able to solve 73.2% of the capabilities in the dataset and resolves only 8.7% of the problems. Our results show that models miss only one or two behaviors of a capability at the hand-offs between components, where in most cases the code for the requirement exists in the submission but is wrong. Agents check the correctness of the generated code using unit tests written from the same reading of the specification as the implementation, so they stop once they pass the unit tests and not when the generated code is correct.",
+    "published": "2026-12-08",
+    "authors": [
+      "Chuan Xiao",
+      "Zhengbo Jiao",
+      "Yiming Cheng"
+    ],
+    "url": "https://arxiv.org/abs/2612.13254",
+    "pdf": "https://arxiv.org/pdf/2612.13254",
+    "topic": "AI 编码 / 编程代理",
+    "categories": [
+      "cs.SE"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "41 pages, 15 figures, 13 tables. Project page: https://openenvision.github.io/Spec2Repo",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 9,
+    "days_old": 6,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 83.0,
+    "llm_quality": 79.0,
+    "llm_reason": "从规格生成整仓的严谨基准，测试与任务公开可复现",
+    "title_zh": "Spec2Repo：从行为规范生成软件的编程智能体基准测试",
+    "abstract_zh": "Spec2Repo基准涵盖5种语言、150个任务，要求模型仅凭行为规范与空工作区生成软件仓库，并以16,597个测试经公开接口验证。按1,962项能力计算功能完成率（FCR），评测六种前沿模型与两种框架。最佳模型完成73.2%的能力，仅解决8.7%的问题；错误多发生于组件交接处，智能体常因自写单元测试通过而停止。"
+  },
+  {
+    "id": "2612.18217",
+    "title": "ADMIT: Support-Gated Memory-Write Admission for Document QA Agents",
+    "abstract": "Document QA agents may reuse unverified intermediate answers in later retrieval and synthesis before checking the final answer. We formalize evidence-based storage decisions as Evidence-Constrained Memory Admission (ECMA) and propose ADMIT to separate answer delivery from automatic reuse. ADMIT checks whether each proposed value appears in reader-visible text and permits at most one reread per proposed write. Values failing this check after rereading are withheld from reusable memory, while original answers remain available as tentative outputs. Across three representative agent designs, ADMIT reduces lexical contamination from 13.67% to zero and scores 5.56 pp above an answer-refusal policy with the same zero contamination under a substring-based metric. In controlled downstream QA tests, evidence-based selection yields mean score gains of 3.50 pp over continued storage and 3.33 pp over randomly withholding the same number of writes. With admission unchanged, source excerpts and retries after initial refusals improve base ADMIT's score by 5.86 and 1.11 pp on average, respectively, in separate tests. The rule transfers across eighteen retrieval and document-processing pipelines and five dataset settings while maintaining zero lexical contamination. These results show ADMIT's potential as an agent memory admission system that preserves tentative answers, controls reuse, and supports downstream QA improvements and practical extensions.",
+    "published": "2026-12-11",
+    "authors": [
+      "Joongmin Shin",
+      "Gyuho Shim",
+      "Hyeonseok Moon"
+    ],
+    "url": "https://arxiv.org/abs/2612.18217",
+    "pdf": "https://arxiv.org/pdf/2612.18217",
+    "topic": "LLM 应用工程",
+    "categories": [
+      "cs.CL",
+      "cs.IR"
+    ],
+    "primary_category": "cs.CL",
+    "comment": "Accepted at NeurIPS 2026 (Main Track) ; Conference page: https://neurips.cc/virtual/2026/poster/155533 ; OpenReview: https://openreview.net/forum?id=4sP52RCwde ; Code: https://github.com/ShinJM-maker/ADMIT",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 8,
+    "days_old": 3,
+    "accepted_bonus": 8.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 80.0,
+    "llm_quality": 82.0,
+    "llm_reason": "agent 记忆写入准入规则清晰可落地，代码开源、多管线可复现",
+    "title_zh": "ADMIT：面向文档问答智能体的支持门控记忆写入准入",
+    "abstract_zh": "将证据约束记忆准入（ECMA）形式化，并提出ADMIT，分离答案交付与自动复用：检查提议值是否见于读者可见文本，每次写入至多重读一次；未通过者不进入可复用记忆，原答案仍作暂定输出。三种智能体设计中词汇污染由13.67%降至零，下游问答优于持续存储与随机扣留，并可迁移至十八种流程和五种数据设置。"
+  },
+  {
+    "id": "2612.17860",
+    "title": "CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation",
+    "abstract": "Agentic medication recommendation with small language models requires system support to execute actions reliably and use evidence effectively. We develop CHARMED, an EHR-based pipeline combining small-model planning and selection with deterministic execution control and candidate compression. On MIMIC-IV, the strong harness raises Qwen3-1.7B candidate recall from 0.9105 to 0.9565 and reduces invalid-action terminations from 243 to zero. Direct recovery outperforms retries and duplicate blocking in retrieval. The strong harness also improves final medication-selection F1 over the minimal harness. Top-30 compression reduces mean selector input length by 63.0% but lowers candidate recall from 0.9565 to 0.8042. Deterministic planning offers lower latency and the highest candidate recall before compression, yet this advantage does not persist after compression or yield the highest final F1. With fixed evidence from the strong-harness planner, a Qwen3-1.7B selector improves admission-averaged F1 from 0.4465 after supervised fine-tuning (SFT) to 0.4931 after group relative policy optimization (GRPO). MIMIC-III evaluation shows similar patterns. The results show how deterministic execution control, evidence compression, and task-specific post-training can support agentic medication recommendation with small language models. Effective system design requires accounting for model capabilities and failure patterns.",
+    "published": "2026-12-11",
+    "authors": [
+      "Kyungkeon Chung",
+      "Hyejin Lee",
+      "Junyoung Park"
+    ],
+    "url": "https://arxiv.org/abs/2612.17860",
+    "pdf": "https://arxiv.org/pdf/2612.17860",
+    "topic": "LLM 应用工程",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "primary_category": "cs.LG",
+    "comment": "12 pages, 2 figures, 5 tables",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 13,
+    "days_old": 3,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "title_zh": "CHARMED：协调运行框架与智能体检索的用药推荐",
+    "abstract_zh": "提出CHARMED，结合小模型规划选择、确定性执行控制与候选压缩，用于电子病历用药推荐。MIMIC-IV上，强框架将Qwen3-1.7B候选召回从0.9105提至0.9565，无效动作终止从243降至零；Top-30压缩减少输入63.0%但召回降至0.8042。固定规划证据后，GRPO较SFT将平均F1从0.4465提至0.4931；MIMIC-III结果类似。"
+  },
+  {
+    "id": "2611.37418",
+    "title": "AMoRE: An agentic framework for end-to-end metamorphic testing of web applications",
+    "abstract": "Web applications are widely used in everyday activities such as e-commerce, banking, transportation, and healthcare, therefore ensuring their reliability is essential. End-to-end testing allows developers to validate complete workflows from the user's perspective, but designing and maintaining these tests remains costly. While interaction flows can be clearly defined, determining their expected outcomes is challenging when interfaces depend on dynamic data, session state, or external services. This challenge, known as the oracle problem, can be addressed through metamorphic testing, which verifies relations between related executions instead of requiring explicit expected results. However, metamorphic relations are typically defined manually and tailored to individual pages, limiting their applicability to generic web interfaces and their scalability in the context of increasingly prevalent AI-generated code. To address these limitations, we present \\emph{AMoRE} (Agentic Metamorphic Relation Explorer), an agentic tool for automatically discovering and generating metamorphic tests for websites supplied at test time. AMoRE follows a hybrid architecture that combines vision-language model-based UI exploration with deterministic test compilation, execution, and evaluation. A vision-language model explores the interface using a Set-of-Mark inventory and proposes structured metamorphic relations. These relations are then compiled into Playwright tests and evaluated through paired executions by a deterministic engine, without requiring further model calls. In a preliminary evaluation across five commercial websites, AMoRE generated and compiled 63 metamorphic relations from 100 exploration attempts, with 48 tests executing successfully.",
+    "published": "2026-11-27",
+    "authors": [
+      "Andrei Coman",
+      "José Luis Fernández Alemán",
+      "Begoña Moros Valle"
+    ],
+    "url": "https://arxiv.org/abs/2611.37418",
+    "pdf": "https://arxiv.org/pdf/2611.37418",
+    "topic": "Web 全栈 / 前端工程",
+    "categories": [
+      "cs.SE"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 7,
+    "days_old": 17,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 1.0,
+    "llm_relevance": 90.0,
+    "llm_quality": 72.0,
+    "llm_reason": "代理自动生成Web端到端变异测试，可直接落地",
+    "title_zh": "AMoRE：面向Web应用端到端蜕变测试的智能体框架",
+    "abstract_zh": "提出AMoRE，一种自动发现并生成网站蜕变测试的智能体工具，采用视觉语言模型探索界面与确定性编译执行相结合的混合架构：模型基于Set-of-Mark清单提出结构化蜕变关系，随后编译为Playwright测试并由确定性引擎成对执行评估，无需额外模型调用。在五个商业网站的初步评估中，100次探索生成并编译63条蜕变关系，48个测试成功执行。"
+  },
+  {
+    "id": "2612.00862",
+    "title": "LegoReview: Scaling Code Review Data with Verification from Pull Request Histories",
+    "abstract": "As coding agents write a growing share of software, automated code review becomes increasingly necessary. Training capable reviewers calls for scaling verifiable tasks and verified trajectories. However, code review produces open-ended, natural-language findings whose correctness cannot be verified simply by running tests. We observe that pull request (PR) histories provide an implicit verification signal: discussions, code revisions, and other actions reveal which findings were accepted or fixed and which were withdrawn or rejected. Therefore, we introduce LegoReview, a pipeline that reconstructs reviewed code snapshots from merged GitHub PRs and uses their discussions and revisions to construct verifiable review tasks and verify training trajectories. From 556k merged PRs, we build 168k review tasks and 60k verified trajectories, spanning eight programming languages and eight finding categories such as correctness, maintainability, and design. Fine-tuning Qwen3.5-35B-A3B-Base on just 1k verified trajectories raises F1 score from 5.7 to 43.1 on our proposed LegoReview-Bench, and scaling to 60k raises it further to 56.1. Further, the benefits of review training extend to coding tasks like feature implementation and issue resolution: compared to coding-only training, joint training with review trajectories raises scores from 26.5 to 31.9 on DeepSWE and from 62.8 to 70.6 on SWE-bench Pro V2 Hard. Behavioral analysis suggests that review training encourages more frequent code checks during implementation and improves the recognition and revision of incorrect patches.",
+    "published": "2026-12-01",
+    "authors": [
+      "Ruoyu Wang",
+      "Jierun Chen",
+      "Yuxin Jiang"
+    ],
+    "url": "https://arxiv.org/abs/2612.00862",
+    "pdf": "https://arxiv.org/pdf/2612.00862",
+    "topic": "开发者工具 / 测试 / 工程效率",
+    "categories": [
+      "cs.SE"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 4,
+    "days_old": 13,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 2.0,
+    "llm_relevance": 88.0,
+    "llm_quality": 82.0,
+    "llm_reason": "用PR历史构造可验证审查数据，微调收益显著",
+    "title_zh": "LegoReview：利用拉取请求历史中的验证信号规模化代码审查数据",
+    "abstract_zh": "随着编码智能体大量编写代码，自动代码审查愈发必要。审查发现为开放自然语言，难用测试验证。利用 PR 历史中讨论与修订隐含的验证信号，提出 LegoReview，从 55.6 万已合并 PR 构建 16.8 万任务与 6 万轨迹。微调 Qwen3.5-35B-A3B-Base 后 F1 由 5.7 升至 56.1，并提升编码任务表现。"
+  }
+]

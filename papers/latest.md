@@ -1,100 +1,98 @@
-# 📚 每周论文精选 · 2026年12月7日
+# 📚 每周论文精选 · 2026年12月14日
 
 > 共 6 篇 · AI 编码 / 编程代理 2 · LLM 应用工程 2 · Web 全栈 / 前端工程 1 · 开发者工具 / 测试 / 工程效率 1
 
-## 1. 不要过度工程化：AI 编程智能体编写了过多代码，简短提示即可减少
+## 1. 衡量编程智能体成本的六大陷阱：来自代码模式跨提供商研究的证据
 
-**[Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It](https://arxiv.org/abs/2612.04613)**
+**[Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode](https://arxiv.org/abs/2612.15434)**
 
-AI 编码 / 编程代理 · 2026-12-02 · 🆕 新论文 · cs.SE / cs.AI / cs.CL
+AI 编码 / 编程代理 · 2026-12-09 · 🆕 新论文 · cs.SE
 
-将智能体生成远超需求的代码、测试、文档与重构定义为过度工程，提出 OES 指标。基于 SWE-bench Verified 的 6790 个智能体—任务对，发现该现象普遍；补丁规模为参考解 1–1.5 倍时解决率最高。简短系统提示要求最小改动、勿增测试文档等，使 14 个模型中 13 个平均 OES 降 40%，主要减少无关文件与测试代码编辑，部分输入 token 降 42%；其他基准 OES 亦降，总体解决率无显著变化。
+通过跨五家提供商六种模型的预注册比较，量化代码模式成本测量中的六大陷阱：token量不等于成本、缓存配置属处理条件、计费数据可能缺失、执行顺序影响成本、脱离质量谈成本会误导、单一任务套件不足。研究给出成本测量清单并开源网关、日志与分析代码。
 
-💡 一句提示抑制过度工程，14模型验证，立即可用于agent提示
+💡 揭示coding agent成本度量六大陷阱，有代码数据，实用性极强
 
-✍️ Jay Desai、Fanyou Wu、Srinivasan H. Sengamedu
+✍️ Max Reischl、Alexander Feurer
 
-[arXiv:2612.04613](https://arxiv.org/abs/2612.04613) · [PDF](https://arxiv.org/pdf/2612.04613)
-
----
-
-## 2. HarnessTax：运行框架对编程智能体有多重要？
-
-**[HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657)**
-
-AI 编码 / 编程代理 · 2026-12-03 · 📊 被引 1 次（高影响 1） · cs.AI / cs.LG / cs.SE
-
-系统研究编程智能体框架及组件对成本与成功率的影响。在四基准上评估 8 模型、3 框架，发现固定模型时框架对成功率影响小、对成本影响大，称为“框架税”。如 Claude Code 成本为 Pi 的 2.1 倍，成功率无显著差异；仅四工具的 Pi 位于成本—成功帕累托前沿。额外成本主要来自重复发送的系统提示、工具定义和上下文；启用 Codex 子智能体使成本增至 3 倍而成功率未升。
-
-💡 系统量化harness成本差异，做agent工具者必读，结论可直接用
-
-✍️ Melissa Z. Pan、Shuo Yang、Negar Arabzadeh
-
-[arXiv:2612.05657](https://arxiv.org/abs/2612.05657) · [PDF](https://arxiv.org/pdf/2612.05657)
+[arXiv:2612.15434](https://arxiv.org/abs/2612.15434) · [PDF](https://arxiv.org/pdf/2612.15434)
 
 ---
 
-## 3. 我们究竟在测量什么？面向智能体基准的框架敏感性审计（HSA）
+## 2. Spec2Repo：从行为规范生成软件的编程智能体基准测试
 
-**[What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks](https://arxiv.org/abs/2612.06911)**
+**[Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications](https://arxiv.org/abs/2612.13254)**
 
-LLM 应用工程 · 2026-12-04 · 🆕 新论文 · cs.AI
+AI 编码 / 编程代理 · 2026-12-08 · 🆕 新论文 · cs.SE
 
-智能体常由单一框架下的任务成功率（TSR）评判。提出框架敏感性审计（HSA），逐次改变一个框架设置（七类 19 项），并考察 TSR 及路由、依据、验证、恢复行为。在 SOP-Bench 上测试 5 族 11 个模型，效应因模型而异：真实工具后加 30 个相似工具可使 TSR 降达 9 个百分点，打乱后达 24 个百分点。智能体常在不可知字段填值；简短重查询规则可挽回 57–70% 因空结果损失的成功率，弃权选项减少自信错答。
+Spec2Repo基准涵盖5种语言、150个任务，要求模型仅凭行为规范与空工作区生成软件仓库，并以16,597个测试经公开接口验证。按1,962项能力计算功能完成率（FCR），评测六种前沿模型与两种框架。最佳模型完成73.2%的能力，仅解决8.7%的问题；错误多发生于组件交接处，智能体常因自写单元测试通过而停止。
 
-💡 系统性审计agent脚手架设置对成功率影响，工程落地价值高
+💡 从规格生成整仓的严谨基准，测试与任务公开可复现
 
-✍️ Rohith Nama、Sai Muralidhar Jayanti、Mohammad Rostami
+✍️ Chuan Xiao、Zhengbo Jiao、Yiming Cheng
 
-[arXiv:2612.06911](https://arxiv.org/abs/2612.06911) · [PDF](https://arxiv.org/pdf/2612.06911)
-
----
-
-## 4. EdgeVDB：面向亚毫秒级端侧 RAG 的 324 KB 向量数据库
-
-**[EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG](https://arxiv.org/abs/2612.07423)**
-
-LLM 应用工程 · 2026-12-04 · 🆕 新论文 · cs.DB / cs.AI / cs.IR
-
-提出 EdgeVDB，一个 324 KB 开源嵌入式向量数据库，C++17 实现并具统一 C 接口，集成 HNSW、BM25 和设备间复制。在四款 Android 设备、57,638 个句向量上，以 0.994 recall@10 实现最快检索：旗舰机查询中位 0.48 ms，中端机 0.61–0.72 ms，比 hnswlib/zvec 快 1.7–2.3 倍，比 sqlite-vec 快约两个数量级。并指出仅按距离裁剪 HNSW 邻居会丢失长程链接，提出每节点一字节的低内存多样化方法。
-
-💡 开源嵌入式向量库，端侧RAG实测数据齐全可直接用
-
-✍️ Jigyansha Jeevan Rout、Amlan Anurag
-
-[arXiv:2612.07423](https://arxiv.org/abs/2612.07423) · [PDF](https://arxiv.org/pdf/2612.07423)
+[arXiv:2612.13254](https://arxiv.org/abs/2612.13254) · [PDF](https://arxiv.org/pdf/2612.13254)
 
 ---
 
-## 5. BRIEF：面向基于大语言模型的程序修复的证据评估修复意图接口
+## 3. ADMIT：面向文档问答智能体的支持门控记忆写入准入
 
-**[BRIEF: An Evidence-Assessed Repair-Intent Interface for LLM-Based Program Repair](https://arxiv.org/abs/2611.38455)**
+**[ADMIT: Support-Gated Memory-Write Admission for Document QA Agents](https://arxiv.org/abs/2612.18217)**
 
-Web 全栈 / 前端工程 · 2026-11-28 · 📊 被引 1 次 · cs.SE / cs.AI
+LLM 应用工程 · 2026-12-11 · 🆕 新论文 · cs.CL / cs.IR
 
-针对 LLM 程序修复意图难复用难评估的问题，提出 BRIEF：将文档、失败测试与代码上下文综合为结构化修复计划，评估器依据证据审核并精炼，仅将接受计划传给后端。在 Defects4J 的 835 个缺陷、两后端和两 LLM 上，四种配置正确修复数增加 117–197（相对提升 60.9%–333.9%），并修复 86–206 个基线无合理补丁的缺陷。结构化计划与评估精炼进一步提升修复数；多数配置成本下降，迭代均减少。
+将证据约束记忆准入（ECMA）形式化，并提出ADMIT，分离答案交付与自动复用：检查提议值是否见于读者可见文本，每次写入至多重读一次；未通过者不进入可复用记忆，原答案仍作暂定输出。三种智能体设计中词汇污染由13.67%降至零，下游问答优于持续存储与随机扣留，并可迁移至十八种流程和五种数据设置。
 
-💡 外部化修复意图接口，可与自建代码修复工具直接结合
+💡 agent 记忆写入准入规则清晰可落地，代码开源、多管线可复现
 
-✍️ Yi Su、Zhenghang Zhao、Wei Cheng
+✍️ Joongmin Shin、Gyuho Shim、Hyeonseok Moon
 
-[arXiv:2611.38455](https://arxiv.org/abs/2611.38455) · [PDF](https://arxiv.org/pdf/2611.38455)
+[arXiv:2612.18217](https://arxiv.org/abs/2612.18217) · [PDF](https://arxiv.org/pdf/2612.18217)
 
 ---
 
-## 6. AI代码审查员需要多少努力？来自Claude 5.5模型在貌似合理但错误补丁上的证据
+## 4. CHARMED：协调运行框架与智能体检索的用药推荐
 
-**[How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches](https://arxiv.org/abs/2611.33639)**
+**[CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation](https://arxiv.org/abs/2612.17860)**
 
-开发者工具 / 测试 / 工程效率 · 2026-11-25 · 🆕 新论文 · cs.AI / cs.LG / cs.SE
+LLM 应用工程 · 2026-12-11 · 🆕 新论文 · cs.LG / cs.AI
 
-AI代码审查可用努力档位权衡成本与审慎。Claude 5.5三款模型以低、中、高努力审查90个Django补丁（强化测试下55错、35对）。各模型高努力均比低努力少接受错误补丁；Opus中档在15个百分点内非劣于高档且省20%，Sonnet与Haiku中档更省但未证非劣。无档位构成强门控，均至少接受45%错误补丁。
+提出CHARMED，结合小模型规划选择、确定性执行控制与候选压缩，用于电子病历用药推荐。MIMIC-IV上，强框架将Qwen3-1.7B候选召回从0.9105提至0.9565，无效动作终止从243降至零；Top-30压缩减少输入63.0%但召回降至0.8042。固定规划证据后，GRPO较SFT将平均F1从0.4465提至0.4931；MIMIC-III结果类似。
 
-💡 量化 AI 审查所需算力与漏检权衡，预注册且有数据
+✍️ Kyungkeon Chung、Hyejin Lee、Junyoung Park
 
-✍️ Zax Shen、Hanling Zhang、Zixu Wang
+[arXiv:2612.17860](https://arxiv.org/abs/2612.17860) · [PDF](https://arxiv.org/pdf/2612.17860)
 
-[arXiv:2611.33639](https://arxiv.org/abs/2611.33639) · [PDF](https://arxiv.org/pdf/2611.33639)
+---
+
+## 5. AMoRE：面向Web应用端到端蜕变测试的智能体框架
+
+**[AMoRE: An agentic framework for end-to-end metamorphic testing of web applications](https://arxiv.org/abs/2611.37418)**
+
+Web 全栈 / 前端工程 · 2026-11-27 · 🆕 新论文 · cs.SE
+
+提出AMoRE，一种自动发现并生成网站蜕变测试的智能体工具，采用视觉语言模型探索界面与确定性编译执行相结合的混合架构：模型基于Set-of-Mark清单提出结构化蜕变关系，随后编译为Playwright测试并由确定性引擎成对执行评估，无需额外模型调用。在五个商业网站的初步评估中，100次探索生成并编译63条蜕变关系，48个测试成功执行。
+
+💡 代理自动生成Web端到端变异测试，可直接落地
+
+✍️ Andrei Coman、José Luis Fernández Alemán、Begoña Moros Valle
+
+[arXiv:2611.37418](https://arxiv.org/abs/2611.37418) · [PDF](https://arxiv.org/pdf/2611.37418)
+
+---
+
+## 6. LegoReview：利用拉取请求历史中的验证信号规模化代码审查数据
+
+**[LegoReview: Scaling Code Review Data with Verification from Pull Request Histories](https://arxiv.org/abs/2612.00862)**
+
+开发者工具 / 测试 / 工程效率 · 2026-12-01 · 🆕 新论文 · cs.SE
+
+随着编码智能体大量编写代码，自动代码审查愈发必要。审查发现为开放自然语言，难用测试验证。利用 PR 历史中讨论与修订隐含的验证信号，提出 LegoReview，从 55.6 万已合并 PR 构建 16.8 万任务与 6 万轨迹。微调 Qwen3.5-35B-A3B-Base 后 F1 由 5.7 升至 56.1，并提升编码任务表现。
+
+💡 用PR历史构造可验证审查数据，微调收益显著
+
+✍️ Ruoyu Wang、Jierun Chen、Yuxin Jiang
+
+[arXiv:2612.00862](https://arxiv.org/abs/2612.00862) · [PDF](https://arxiv.org/pdf/2612.00862)
 
 ---
 

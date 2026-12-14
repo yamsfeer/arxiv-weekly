@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>论文精读 · 2026-12-14</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fffdf9; --ink:#1f1e1c; --muted:#6f6a62;
+  --line:#e7e1d6; --accent:#c96442; --accent-soft:#f8ede7; --soft:#f3efe7;
+  --serif:"Tiempos Text","Iowan Old Style",Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.shell{max-width:1080px;margin:0 auto;padding:44px 24px 96px;display:grid;grid-template-columns:252px minmax(0,1fr);gap:64px;align-items:start}
+
+/* 左侧目录 */
+.sidebar{position:sticky;top:36px}
+.brand{display:inline-block;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.side-date{font-family:var(--serif);font-size:19px;line-height:1.4;margin:10px 0 4px}
+.side-count{color:var(--muted);font-size:13px;margin:0 0 22px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 10px 9px 8px;border-radius:9px;text-decoration:none;color:#4d4942;font-size:13.5px;line-height:1.45;border-left:2px solid transparent;transition:background .15s,color .15s}
+.nav a:hover{background:var(--soft)}
+.nav a .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.nav a .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nav a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent)}
+.nav a.active .n{color:var(--accent)}
+.side-foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.side-foot a{color:var(--muted);text-decoration:none}
+.side-foot a:hover{color:var(--accent)}
+
+/* 顶部栏（移动端） */
+.topbar{display:none;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,245,240,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px var(--sans)}
+.topbar-title{font-family:var(--serif);font-size:15px;color:#3d3933}
+.overlay{display:none;position:fixed;inset:0;background:rgba(31,30,28,.32);z-index:20}
+.overlay.show{display:block}
+
+/* 内容 */
+.hero{padding:2px 2px 10px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.2;letter-spacing:-.015em;margin:6px 0 10px}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 32px 24px;margin:28px 0 0;box-shadow:0 1px 2px rgba(60,50,35,.04),0 8px 24px -18px rgba(60,50,35,.22);scroll-margin-top:76px}
+.kicker{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:12px}
+.badge{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-weight:600;font-size:11.5px}
+.date{font-variant-numeric:tabular-nums}
+.paper h2{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.38;letter-spacing:-.01em;margin:12px 0 6px}
+.en{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}
+.one-liner{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 16px;font-size:17.5px;line-height:1.75;margin:0 0 4px}
+.one-liner b,.takeaway b{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+section{margin:22px 0 0}
+section h3{font:600 11.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+section p{margin:0;font-size:16.5px;line-height:1.85}
+.result{font-weight:500}
+.terms dl{margin:0;display:grid;gap:10px}
+.term{display:grid;grid-template-columns:118px 1fr;gap:14px;font-size:15.5px;line-height:1.7}
+.term dt{font-weight:600;color:#3d3933}
+.term dd{margin:0;color:#5a554d}
+.takeaway{margin:24px 0 0;padding:14px 16px;border:1px solid #e3d9c8;border-radius:12px;background:var(--soft);font-size:16px;line-height:1.75}
+.checks{margin:4px 0 0;padding-left:20px;font-size:16px;line-height:1.8}
+.checks li{margin:3px 0}
+details{margin:22px 0 0;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+details summary{cursor:pointer;font-weight:600;color:#5a554d}
+details p{margin:10px 0 0;line-height:1.8}
+.paper-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.reading{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.links{margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.links a{display:inline-block;text-decoration:none;font:600 13px var(--sans);color:var(--accent);border:1px solid #e6cdc2;background:#fff;border-radius:999px;padding:7px 14px}
+.links a:hover{background:var(--accent-soft)}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin:36px 0 0}
+.foot a{color:var(--muted)}
+.issue-list{list-style:none;padding:0;margin:28px 0 0}
+.issue-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px}
+.issue-list a{color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:600;font-size:18px}
+.issue-list .meta{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-family:var(--sans)}
+
+@media (max-width:1023px){
+  .shell{display:block;padding:0 16px 72px}
+  .topbar{display:flex}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:84%;max-width:330px;background:var(--card);border-right:1px solid var(--line);padding:22px 18px;overflow:auto;z-index:25;transform:translateX(-104%);transition:transform .22s ease;box-shadow:0 0 40px rgba(60,50,35,.14)}
+  .sidebar.open{transform:none}
+  .hero{padding:22px 2px 6px}
+  .hero h1{font-size:30px}
+  .paper{padding:22px 20px 18px;border-radius:16px;margin-top:22px}
+  .paper h2{font-size:21px}
+  .term{grid-template-columns:96px 1fr;gap:10px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#151412;--card:#1d1b18;--ink:#ece7df;--muted:#a19a8f;--line:#2e2a24;--accent-soft:#3a2822;--soft:#24211c}
+  .topbar{background:rgba(21,20,18,.92)}
+  .nav a{color:#b9b1a5}
+  .nav a.active{color:#e08a68}
+  .term dt{color:#ddd6ca}
+  .term dd{color:#b9b1a5}
+  .reading,details summary{color:#b9b1a5}
+  .links a{background:transparent;border-color:#4a352c}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="打开目录">☰ 目录</button>
+  <span class="topbar-title">2026 / 12 / 14</span>
+</header>
+<div class="overlay"></div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="../">Weekly Papers</a>
+    <p class="side-date">2026 / 12 / 14</p>
+    <p class="side-count">6 篇 · AI 编码 / 编程代理 · LLM 应用工程 · Web 全栈 / 前端工程 · 开发者工具 / 测试 / 工程效率</p>
+    <nav class="nav"><a href="#p1"><span class="n">01</span><span class="t">衡量编程智能体成本的六大陷阱：来自代码模式跨提供商…</span></a><a href="#p2"><span class="n">02</span><span class="t">Spec2Repo：从行为规范生成软件的编程智能体…</span></a><a href="#p3"><span class="n">03</span><span class="t">ADMIT：面向文档问答智能体的支持门控记忆写入准入</span></a><a href="#p4"><span class="n">04</span><span class="t">CHARMED：协调运行框架与智能体检索的用药推荐</span></a><a href="#p5"><span class="n">05</span><span class="t">AMoRE：面向Web应用端到端蜕变测试的智能体框架</span></a><a href="#p6"><span class="n">06</span><span class="t">LegoReview：利用拉取请求历史中的验证信号…</span></a></nav>
+    <div class="side-foot"><a href="../">← 往期</a></div>
+  </aside>
+  <main class="content">
+    <div class="hero">
+      <h1>6 篇值得看的论文</h1>
+      <p>先看人话版，再决定要不要读原文。</p>
+    </div>
+    
+<article class="paper" id="p1">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">1</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-12-09</span></div>
+    <h2>衡量编程智能体成本的六大陷阱：来自代码模式跨提供商研究的证据</h2>
+    <p class="en">Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>测 coding agent 成本有六个坑，本文逐一定量</div>
+
+  <section><h3>它要解决什么</h3><p>Agent 评测开始同时报告准确率和美元成本，但成本常靠 token 数乘一家厂商价目表估算。论文比较 code mode（让模型写程序调用工具）与原生工具调用，检查这些测量选择如何改变结论。</p></section>
+  <section><h3>为什么值得读</h3><p>你在做 AI 编程工具和 agent，成本会直接影响模型路由、缓存策略和基准对比。若只看 token 数或单次运行，你可能把测量误差当成优化收益。</p></section>
+  <section><h3>怎么做的</h3><p>作者在运行 agent 的外壳程序（harness）和厂商之间放了网关，逐请求记录厂商自己的用量和缓存拆分；比较 6 个模型、5 家厂商、10 种配置，覆盖两套任务、8,520 个计划单元。核心对照是 code mode 和原生逐次工具调用。他们还预先登记分析计划，并用计费账单校验网关记录。类比：算 agent 成本像算自驾油费，不能只看里程乘标价，还要看油价折扣、路线顺序和有没有漏记加油。论文据此量化六个坑：token 不等于成本、缓存配置属于处理条件、账单可能缺字段、执行顺序影响成本、只看成本不看解决率会误导、一套任务不够。</p></section>
+  <section><h3>关键结果</h3><p class="result">在第二套任务上，code mode 每任务成本对 DeepSeek 低 21.8%，对 gpt-6-luna 低 16.6%，区间不含零、通过多重比较校正并在换序复跑中复现；第一套任务没有出现这项节省。作者还把同一 62 次运行的总成本从 $34.96 降到 $10.42，并指出一个模型上 code mode 每任务贵 54%、每解决任务贵 101%，因为它只解决 46/62 而原生 60/62。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>code mode（程序化工具调用）</dt><dd>让模型写一段程序，在程序里调用多个工具，而不是每调一个工具就发一次模型请求。</dd></div><div class="term"><dt>缓存断点（cache breakpoint）</dt><dd>客户端在上下文里标记“从这里之前的内容可以缓存”，服务商只缓存被标记的前缀。</dd></div><div class="term"><dt>计费成本（billed cost）</dt><dd>按服务商实际记录的缓存命中、缓存写入和未命中 token 算出的钱，不是只拿 token 总数乘价目表。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>测 agent 成本要按厂商账单和缓存拆分记账，按任务配对并同时报告解决率。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的成本统计有没有保留缓存命中与未命中的拆分，还是把全部输入按未命中价估算？</li><li>我是否在多套任务和不同执行顺序下复跑过，并把解决率一起纳入成本比较？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>通过跨五家提供商六种模型的预注册比较，量化代码模式成本测量中的六大陷阱：token量不等于成本、缓存配置属处理条件、计费数据可能缺失、执行顺序影响成本、脱离质量谈成本会误导、单一任务套件不足。研究给出成本测量清单并开源网关、日志与分析代码。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：建议扫读；需要懂 LLM API 计费、prompt caching 和基本实验对照，想复现再读附录和仓库。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.15434">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.15434">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p2">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">2</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-12-08</span></div>
+    <h2>Spec2Repo：从行为规范生成软件的编程智能体基准测试</h2>
+    <p class="en">Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>只给行为规格和空目录，让 agent 从零写整个仓库，用隐藏单测按能力打分。</div>
+
+  <section><h3>它要解决什么</h3><p>现在大家都想让 agent 从零写一个完整项目。但已有的仓库级基准，要么在输入里把模块布局、函数签名定死了，要么拿一份参考实现当标准答案，导致换个内部设计就不及格。Spec2Repo 想测的是：只给「这个程序该干什么」的文字说明，让 agent 自己做完所有设计决策。</p></section>
+  <section><h3>为什么值得读</h3><p>如果你在写 agent 或搭 AI 编程工具，这篇能让你看到一个真问题：agent 自己写的单测和实现对规格的理解来自同一套，于是单测一过它就停手，哪怕代码是错的。它还给了 150 个任务、16697 条隐藏测试的公开基准，可以直接拿来评估自己的 agent。</p></section>
+  <section><h3>怎么做的</h3><p>每个任务只给一个 Markdown 规格文档，读起来像用户文档：声明公开 API，每条需求写成「在什么条件下，库里必须给出什么结果」。测试只通过这个公开接口调用，完全不碰内部结构。测试集分两条路造：一条把上游项目的单测改写成只调公开接口，另一条根据规格生成新测例，只保留能从规格推出来的期望。每条测试都要过三关：参考实现必须通过，只留接口的桩必须全挂，人工确认它对应哪条需求。最后把 16697 条测试归到 1962 个「能力」里，一个能力要全部测试通过才算解决。类比：像只给你一份产品说明书和一间空办公室，让你把整套系统做出来，验收的人上门只用说明书里的功能点，不看你内部怎么搭建。</p></section>
+  <section><h3>关键结果</h3><p class="result">六个前沿模型各配两种 agent 脚手架，成绩最好的 Claude Opus 5 + mini-swe-agent 拿下 73.2% 的能力，但完整解决的任务只有 8.7%。失败大多只差一两个行为，集中在组件交接处：在标了依赖哪条原子测试的集成测试失败中，60.0% 的情况是所有原子测试都通过了。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>能力（capability）</dt><dd>规格里的一个功能点，比如「交易失败时不能留下半截改动」，它对应一组测试，全过才算完成。</dd></div><div class="term"><dt>功能完成率（FCR）</dt><dd>所有能力里，测试全部通过的比例。它比「有多少条测试通过」更严格。</dd></div><div class="term"><dt>agent 脚手架</dt><dd>给模型套的一层干活流程，管它怎么读文件、怎么跑命令、什么时候停手。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>只让 agent 用自己写的单测来收工，它就会漏掉和自己实现同源的那些规格错误。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 什么时候判断任务做完了：自己的单测通过，还是对照规格逐条核对？</li><li>组件之间的交接行为，我有没有独立的验证手段，而不是依赖组件自己的测试？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>Spec2Repo基准涵盖5种语言、150个任务，要求模型仅凭行为规范与空工作区生成软件仓库，并以16,597个测试经公开接口验证。按1,962项能力计算功能完成率（FCR），评测六种前沿模型与两种框架。最佳模型完成73.2%的能力，仅解决8.7%的问题；错误多发生于组件交接处，智能体常因自写单元测试通过而停止。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读摘要加第三节的任务构造流程就够，数据构造和质量控制部分值得细看；不需要特殊前置知识，会写单测就行。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.13254">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.13254">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p3">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">3</span><span class="badge">LLM 应用工程</span><span class="date">2026-12-11</span></div>
+    <h2>ADMIT：面向文档问答智能体的支持门控记忆写入准入</h2>
+    <p class="en">ADMIT: Support-Gated Memory-Write Admission for Document QA Agents</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>ADMIT 在写入 agent 记忆前做子串校验，把答给用户和允许复用拆成两件事。</div>
+
+  <section><h3>它要解决什么</h3><p>文档问答 agent 会把中间答案存进记忆，后面的检索和汇总会直接复用这些没核实过的值。一个早期错误因此被带进后续步骤，等到最终答案检查时已经晚了。</p></section>
+  <section><h3>为什么值得读</h3><p>你写 agent 时，记忆里塞什么、什么时候允许复用，通常是个拍脑袋的决定。这篇给出了一个零模型开销、几行字符串匹配就能落地的准入规则。</p></section>
+  <section><h3>怎么做的</h3><p>ADMIT 把每次写记忆拆成两个决定：一个是把答案给用户看，一个是把它标成「可自动复用」。判断标准很朴素：答案值是否以子串形式出现在喂给 reader 的那段 OCR/文本里（大小写、空白归一化后）。不通过就再读一次同一份证据（RepairRead，每次写入最多一次额外 reader 调用，可关掉）。还是不过，就把这个值挡在可复用记忆外，但答案照常返回，标成 UNVERIFIED。类比：像公司报销，钱先垫给你，但发票对不上就不许挂账到部门预算里。</p></section>
+  <section><h3>关键结果</h3><p class="result">三种 agent 设计下，词法污染率从 13.67% 降到 0；同样零污染下，比「硬拒答」策略高 5.56 pp。下游 QA 测试里，按证据筛选比继续存高 3.50 pp，比随机丢弃同样数量的写入高 3.33 pp。附加支持片段和拒答重试分别再涨 5.86 和 1.11 pp。规则在 18 条流水线和 5 个数据集设置上迁移后仍保持零污染。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>记忆准入 (memory admission)</dt><dd>决定一个中间结果能不能被后续步骤自动复用的关卡。</dd></div><div class="term"><dt>词法污染</dt><dd>记忆里存了某个值，但这个值根本不在当时给 reader 看的文本里。</dd></div><div class="term"><dt>RepairRead</dt><dd>校验失败后再调一次 reader 重读同一份证据，每次写入最多一次。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>把「给用户看」和「允许复用」当成两个决定，能挡掉一批错误传播，代价只是字符串匹配。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 里有哪些中间结果会被后续步骤自动复用？这些值能对上当时的原始文本吗？</li><li>我的答案置信度检查是在最终输出上做，还是在写记忆时做？时序对不对？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>将证据约束记忆准入（ECMA）形式化，并提出ADMIT，分离答案交付与自动复用：检查提议值是否见于读者可见文本，每次写入至多重读一次；未通过者不进入可复用记忆，原答案仍作暂定输出。三种智能体设计中词汇污染由13.67%降至零，下游问答优于持续存储与随机扣留，并可迁移至十八种流程和五种数据设置。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，方法本身很直白，重点看第 4 节和附录 B.1 的动作与状态机定义；不需要前置知识，有基本 RAG 概念就够。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.18217">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.18217">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p4">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">4</span><span class="badge">LLM 应用工程</span><span class="date">2026-12-11</span></div>
+    <h2>CHARMED：协调运行框架与智能体检索的用药推荐</h2>
+    <p class="en">CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>给 1.7B 小模型套上确定性执行器和证据压缩，GRPO 微调后 F1 到 0.4931。</div>
+
+  <section><h3>它要解决什么</h3><p>论文研究的是给住院病人推荐一整套用药的问题，用的是电子病历数据。作者发现小模型会提出无效的检索动作、重复搜索，而检索回来的证据一多，最终选药步骤反而用不好这些证据。</p></section>
+  <section><h3>为什么值得读</h3><p>它回答的是你写 agent 时天天遇到的问题：该让模型决定什么，该由外层代码硬管什么。结论可以直接搬到你的 AI 编程工具和 agent 上——确定性兜底、直接修复而不是让模型重试、以及压缩上下文。</p></section>
+  <section><h3>怎么做的</h3><p>系统把任务拆成两步：一个 1.7B 的小模型当 planner，只负责提议「全量搜索 / 针对某个诊断搜索 / 查同病人历史 / 结束」这四类动作，不直接执行。外面的 harness 收到动作后先校验再执行，还会改写跑偏的查询——比如某个诊断已经搜了很多次，另一个还没搜过，就把搜索引到没搜过的那个。类比：这像餐厅后厨的传菜员，厨师（模型）喊一声要什么，传菜员负责核对菜单、把叫错的菜换成后厨能做的，而不是让厨师重新喊一遍。检索到的用药候选先压成最多 30 个再交给 selector——一个同样 1.7B 的选药小模型，先用 27B 教师模型蒸馏出的推理做 SFT，再用 GRPO 做强化学习微调。</p></section>
+  <section><h3>关键结果</h3><p class="result">在 MIMIC-IV 上，强 harness 把 Qwen3-1.7B 的候选召回从 0.9105 提到 0.9565，无效动作导致的报错终止从 243 次降到 0 次，重复搜索从 1552 次降到 4 次。Top-30 压缩让输入长度减少 63.0%，但候选召回从 0.9565 掉到 0.8042。选药 F1 从 SFT 的 0.4465 提升到 SFT+GRPO 的 0.4931。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>Harness（执行器）</dt><dd>包在模型外面的一层代码，负责校验模型提议的动作、执行它、并把结果写回状态。</dd></div><div class="term"><dt>候选召回（candidate recall）</dt><dd>真正该用的药里，有多少比例出现在检索出来的候选池里。</dd></div><div class="term"><dt>GRPO</dt><dd>一种强化学习方法：对同一个输入让模型生成多份答案，再按奖励给较好的答案加权训练。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>小模型出错时，用确定性规则直接修复比让它重试更有效——但证据不是越多越好，压缩到 30 个候选反而让最终 F1 更高。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 里模型提议的无效动作，目前是靠重试解决还是靠确定性兜底解决？</li><li>如果我把检索证据从全部砍到 top-30，最终任务指标会变好还是变差——我测过吗？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>提出CHARMED，结合小模型规划选择、确定性执行控制与候选压缩，用于电子病历用药推荐。MIMIC-IV上，强框架将Qwen3-1.7B候选召回从0.9105提至0.9565，无效动作终止从243降至零；Top-30压缩减少输入63.0%但召回降至0.8042。固定规划证据后，GRPO较SFT将平均F1从0.4465提至0.4931；MIMIC-III结果类似。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看第 4 节的 harness 消融表和第 5 节的压缩对比，前置知识只需要 RAG 和 agent 循环的基本概念。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.17860">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.17860">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p5">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">5</span><span class="badge">Web 全栈 / 前端工程</span><span class="date">2026-11-27</span></div>
+    <h2>AMoRE：面向Web应用端到端蜕变测试的智能体框架</h2>
+    <p class="en">AMoRE: An agentic framework for end-to-end metamorphic testing of web applications</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>给一个网址，agent 自动找出「变形关系」，编译成不用 LLM 判定结果的 Playwright 端到端测试</div>
+
+  <section><h3>它要解决什么</h3><p>端到端测试要跑真实浏览器验证完整流程，但页面内容依赖动态数据、会话状态和第三方服务，很难预先写死期望结果，这就是判定问题（oracle problem）。变形测试绕开它：不判断某个输出对不对，只检查两次相关执行之间的关系是否成立。但把这些关系写成能跑的网页测试，仍要人工找路径、定位控件、挑选要观察的页面状态。</p></section>
+  <section><h3>为什么值得读</h3><p>你的 agent 和 AI 生成代码越来越多，测试维护成本会比写代码本身更早成为瓶颈，而这类测试恰好很难用固定断言覆盖。它的「LLM 只负责提议、编译和执行不调用模型」分工很直接可抄，你已经用 Playwright 的话也能直接套这套思路。</p></section>
+  <section><h3>怎么做的</h3><p>流程分两段：LLM 探索页面，确定性代码判定结果。LLM 用视觉模型看截图，每个可交互元素打上 E1、E2 这样的编号并列出角色和可访问名，它只能引用这些编号来规划动作，不能写自由选择器或任意代码。类比：像装修师傅先在墙上贴便利贴编号，再只说「把 3 号开关打开」，绝不会自己编一个门牌号；编号解不出来，活就白干。探索被限制在四类变形关系上：幂等（重复同一动作结果不变）、子集（多加一个筛选结果数不能变多）、置换（两个独立动作换顺序结果集合相同）、逆操作（做了再撤销回到原状态），每类只允许固定的比较算子（equal、cardinality_lte、set_equal 等）。每步探索后先跑一遍烟雾回放确认路径稳定，再让模型把可观察量绑定到结果页的元素上，编译器把这些绑定变成 Playwright locator 和一份双场景测试。之后源路径和后续路径各跑一次，比较只由关系引擎做，不再调模型；fail 时把截图和 trace 挂到违规记录上，review 模式下人可以改 playbook 再批准。</p></section>
+  <section><h3>关键结果</h3><p class="result">在 Amazon、Booking、Airbnb、MediaMarkt、GitHub 五个商用站点各跑四类关系、每类 5 次，共 100 次探索，编译出 63 个 Playwright 测试，其中 48 个首次成对执行成功。编译率随站点和关系类型差很多：MediaMarkt 80%、Booking 15%；幂等 80%、置换 36%；1,833 次浏览器探针只有 5.1% 失败，最终编译成功的尝试里失败率 2.5%，重规划接住了大部分局部失败。研究里提到这批 GitHub 幂等/子集草稿会把人取消后用等号比较 q 参数，还会把「7M」解析成整数 7，可见自动产物仍需人工审核。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>判定问题（oracle problem）</dt><dd>程序跑完之后，你没法直接说出什么叫「结果正确」，因为正确答案依赖动态数据、登录状态或外部服务。</dd></div><div class="term"><dt>变形关系（metamorphic relation）</dt><dd>不判断单次输出对不对，只声明两次相关执行之间必须成立的一条关系，比如「多加一个筛选条件，结果条数不能变多」。</dd></div><div class="term"><dt>Set-of-Mark 标记清单</dt><dd>把截图里每个能点的元素画上编号，再附一份文字清单写明编号对应的角色和文字，模型只能按编号下指令。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>让 LLM 只做「提议固定的结构化关系」，编译、重放和判定全部交给确定性代码，测试才能稳定回归，也才敢在 CI 里跑。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你的测试里有没有「LLM 既提议又当裁判」的环节？能不能像它一样把判定换成确定性比较？</li><li>你的端到端测试能不能改造成「成对执行 + 关系断言」，从而不为动态页面写死期望值？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>提出AMoRE，一种自动发现并生成网站蜕变测试的智能体工具，采用视觉语言模型探索界面与确定性编译执行相结合的混合架构：模型基于Set-of-Mark清单提出结构化蜕变关系，随后编译为Playwright测试并由确定性引擎成对执行评估，无需额外模型调用。在五个商业网站的初步评估中，100次探索生成并编译63条蜕变关系，48个测试成功执行。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可：重点看第 2.2 节的功能流程和第 3 节的 GitHub 案例；前置知识只需要 Playwright 和 agent 概念，不需要读它引用的变形测试理论。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.37418">arXiv 原文</a><a href="https://arxiv.org/pdf/2611.37418">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p6">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">6</span><span class="badge">开发者工具 / 测试 / 工程效率</span><span class="date">2026-12-01</span></div>
+    <h2>LegoReview：利用拉取请求历史中的验证信号规模化代码审查数据</h2>
+    <p class="en">LegoReview: Scaling Code Review Data with Verification from Pull Request Histories</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>从 55.6 万个 GitHub PR 历史里挖出可验证的代码评审训练数据，训出能查 bug 也能放行的评审 agent。</div>
+
+  <section><h3>它要解决什么</h3><p>coding agent 写的代码越来越多，人工评审跟不上。但评审结论是自然语言，没法像写代码那样跑测试判断对错，所以很难拿来当训练数据。</p></section>
+  <section><h3>为什么值得读</h3><p>你在做 agent 和 AI 编程工具，会碰到两个真问题：怎么判断 agent 的输出是真好还是瞎说，以及怎么把非代码类任务（评审、复盘）也做成可训练的数据。这套用「人后续的动作」当奖励信号的做法，可以直接搬到你的工具里。</p></section>
+  <section><h3>怎么做的</h3><p>作者把已合并的 PR 还原成当时的代码快照。再用 GLM-5.3-Flash 当老师 agent，只看代码和 PR 描述去写评审报告，不给它看历史讨论。然后比对自己的报告和真实评审记录：评论后来被采纳或修掉了算支持，被撤回或被作者驳回了算反对，没证据算不确定。类比：像看球赛录像判罚，不看裁判当时说了啥，只看后来球有没有进、有没有改判，倒推哪一个判断靠谱。缺陷任务的报告如果覆盖了高优先级参考问题就给 8 分以上并留下；干净 PR 的报告如果没说有阻塞问题、直接放行，也留下。</p></section>
+  <section><h3>关键结果</h3><p class="result">从 556k 个 PR 做出 168k 个评审任务和 60k 条验证过的轨迹，覆盖 8 种语言。Qwen3.5-35B-A3B-Base 只训 1k 条，LegoReview-Bench F1 从 5.7 升到 43.1，训 60k 条到 56.1，Clean Rate 从 3.0% 到 90.9%。和纯写代码训练对比，加评审轨迹后 DeepSWE 从 26.5 升到 31.9，SWE-bench Pro V2 Hard 从 62.8 升到 70.6。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>Finding 级验证</dt><dd>不判断整份评审报告好不好，而是逐条判断每个具体问题有没有被证实。</dd></div><div class="term"><dt>Teacher rollout</dt><dd>让一个强模型当老师，完整跑一遍任务，把过程记录下来当训练材料。</dd></div><div class="term"><dt>Clean Rate</dt><dd>面对本来没问题的代码改动，模型有多少次能正确说「可以合」，而不是乱挑毛病。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>想要验证信号，别硬造评分器，去找人类历史上留下过的后续动作。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我自己做的 agent 评测，能不能也找一个「事后可查证」的信号，而不是只靠模型打分？</li><li>为什么评审训练能反过来提升写代码的分数？我的训练数据里有没有这种可迁移的能力？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>随着编码智能体大量编写代码，自动代码审查愈发必要。审查发现为开放自然语言，难用测试验证。利用 PR 历史中讨论与修订隐含的验证信号，提出 LegoReview，从 55.6 万已合并 PR 构建 16.8 万任务与 6 万轨迹。微调 Qwen3.5-35B-A3B-Base 后 F1 由 5.7 升至 56.1，并提升编码任务表现。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：值得扫读，重点看 2.1 的任务构建和证据规则、2.2 的验证打分、以及第 4 节的迁移实验；需要熟悉 GitHub PR 流程、agent 轨迹 SFT 和 F1 这类匹配式指标。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.00862">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.00862">PDF</a></p>
+  </footer>
+</article>
+    <p class="foot">内容由 LLM 依据论文生成，数字与结论请以原文为准</p>
+  </main>
+</div>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var papers = Array.prototype.slice.call(document.querySelectorAll('.paper'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        links.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    papers.forEach(function (paper) { io.observe(paper); });
+  }
+  if (links.length) links[0].classList.add('active');
+
+  var sidebar = document.querySelector('.sidebar');
+  var overlay = document.querySelector('.overlay');
+  var button = document.querySelector('.menu-btn');
+  function close() {
+    if (!sidebar) return;
+    sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('show');
+  }
+  if (button) {
+    button.addEventListener('click', function () {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    });
+  }
+  if (overlay) overlay.addEventListener('click', close);
+  links.forEach(function (link) { link.addEventListener('click', close); });
+})();
+</script>
+</body>
+</html>
