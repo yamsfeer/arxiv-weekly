@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>论文精读 · 2026-12-21</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fffdf9; --ink:#1f1e1c; --muted:#6f6a62;
+  --line:#e7e1d6; --accent:#c96442; --accent-soft:#f8ede7; --soft:#f3efe7;
+  --serif:"Tiempos Text","Iowan Old Style",Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.shell{max-width:1080px;margin:0 auto;padding:44px 24px 96px;display:grid;grid-template-columns:252px minmax(0,1fr);gap:64px;align-items:start}
+
+/* 左侧目录 */
+.sidebar{position:sticky;top:36px}
+.brand{display:inline-block;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.side-date{font-family:var(--serif);font-size:19px;line-height:1.4;margin:10px 0 4px}
+.side-count{color:var(--muted);font-size:13px;margin:0 0 22px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 10px 9px 8px;border-radius:9px;text-decoration:none;color:#4d4942;font-size:13.5px;line-height:1.45;border-left:2px solid transparent;transition:background .15s,color .15s}
+.nav a:hover{background:var(--soft)}
+.nav a .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.nav a .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nav a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent)}
+.nav a.active .n{color:var(--accent)}
+.side-foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.side-foot a{color:var(--muted);text-decoration:none}
+.side-foot a:hover{color:var(--accent)}
+
+/* 顶部栏（移动端） */
+.topbar{display:none;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 16px;background:rgba(247,245,240,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px var(--sans)}
+.topbar-title{font-family:var(--serif);font-size:15px;color:#3d3933}
+.overlay{display:none;position:fixed;inset:0;background:rgba(31,30,28,.32);z-index:20}
+.overlay.show{display:block}
+
+/* 内容 */
+.hero{padding:2px 2px 10px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.2;letter-spacing:-.015em;margin:6px 0 10px}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 32px 24px;margin:28px 0 0;box-shadow:0 1px 2px rgba(60,50,35,.04),0 8px 24px -18px rgba(60,50,35,.22);scroll-margin-top:76px}
+.kicker{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:12px}
+.badge{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-weight:600;font-size:11.5px}
+.date{font-variant-numeric:tabular-nums}
+.paper h2{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.38;letter-spacing:-.01em;margin:12px 0 6px}
+.en{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}
+.one-liner{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 16px;font-size:17.5px;line-height:1.75;margin:0 0 4px}
+.one-liner b,.takeaway b{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+section{margin:22px 0 0}
+section h3{font:600 11.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+section p{margin:0;font-size:16.5px;line-height:1.85}
+.result{font-weight:500}
+.terms dl{margin:0;display:grid;gap:10px}
+.term{display:grid;grid-template-columns:118px 1fr;gap:14px;font-size:15.5px;line-height:1.7}
+.term dt{font-weight:600;color:#3d3933}
+.term dd{margin:0;color:#5a554d}
+.takeaway{margin:24px 0 0;padding:14px 16px;border:1px solid #e3d9c8;border-radius:12px;background:var(--soft);font-size:16px;line-height:1.75}
+.checks{margin:4px 0 0;padding-left:20px;font-size:16px;line-height:1.8}
+.checks li{margin:3px 0}
+details{margin:22px 0 0;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+details summary{cursor:pointer;font-weight:600;color:#5a554d}
+details p{margin:10px 0 0;line-height:1.8}
+.paper-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.reading{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.links{margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.links a{display:inline-block;text-decoration:none;font:600 13px var(--sans);color:var(--accent);border:1px solid #e6cdc2;background:#fff;border-radius:999px;padding:7px 14px}
+.links a:hover{background:var(--accent-soft)}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin:36px 0 0}
+.foot a{color:var(--muted)}
+.issue-list{list-style:none;padding:0;margin:28px 0 0}
+.issue-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px}
+.issue-list a{color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:600;font-size:18px}
+.issue-list .meta{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-family:var(--sans)}
+
+@media (max-width:1023px){
+  .shell{display:block;padding:0 16px 72px}
+  .topbar{display:flex}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:84%;max-width:330px;background:var(--card);border-right:1px solid var(--line);padding:22px 18px;overflow:auto;z-index:25;transform:translateX(-104%);transition:transform .22s ease;box-shadow:0 0 40px rgba(60,50,35,.14)}
+  .sidebar.open{transform:none}
+  .hero{padding:22px 2px 6px}
+  .hero h1{font-size:30px}
+  .paper{padding:22px 20px 18px;border-radius:16px;margin-top:22px}
+  .paper h2{font-size:21px}
+  .term{grid-template-columns:96px 1fr;gap:10px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#151412;--card:#1d1b18;--ink:#ece7df;--muted:#a19a8f;--line:#2e2a24;--accent-soft:#3a2822;--soft:#24211c}
+  .topbar{background:rgba(21,20,18,.92)}
+  .nav a{color:#b9b1a5}
+  .nav a.active{color:#e08a68}
+  .term dt{color:#ddd6ca}
+  .term dd{color:#b9b1a5}
+  .reading,details summary{color:#b9b1a5}
+  .links a{background:transparent;border-color:#4a352c}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" aria-label="打开目录">☰ 目录</button>
+  <span class="topbar-title">2026 / 12 / 21</span>
+</header>
+<div class="overlay"></div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="../">Weekly Papers</a>
+    <p class="side-date">2026 / 12 / 21</p>
+    <p class="side-count">6 篇 · AI 编码 / 编程代理 · LLM 应用工程 · Web 全栈 / 前端工程 · 开发者工具 / 测试 / 工程效率</p>
+    <nav class="nav"><a href="#p1"><span class="n">01</span><span class="t">SWELSP：面向高效编码智能体的符号索引导航</span></a><a href="#p2"><span class="n">02</span><span class="t">小型编码智能体败在编辑而非搜索：Gemma 4在评…</span></a><a href="#p3"><span class="n">03</span><span class="t">免训练提速：面向检索增强生成的分阶段并行推测</span></a><a href="#p4"><span class="n">04</span><span class="t">双控环境下企业客服优化智能体AI工作流的基准测试与…</span></a><a href="#p5"><span class="n">05</span><span class="t">MCP-Web：轻松大规模地将前端状态、操作和UI…</span></a><a href="#p6"><span class="n">06</span><span class="t">ODFuse：面向高效工具使用智能体的观测依赖引导…</span></a></nav>
+    <div class="side-foot"><a href="../">← 往期</a></div>
+  </aside>
+  <main class="content">
+    <div class="hero">
+      <h1>6 篇值得看的论文</h1>
+      <p>先看人话版，再决定要不要读原文。</p>
+    </div>
+    
+<article class="paper" id="p1">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">1</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-12-17</span></div>
+    <h2>SWELSP：面向高效编码智能体的符号索引导航</h2>
+    <p class="en">SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>把 grep 和报错里的行号自动补上符号名，让 agent 直接按函数名读代码，省钱不降分</div>
+
+  <section><h3>它要解决什么</h3><p>编程 agent 找代码基本靠 grep 加 sed 读固定行数窗口。它经常不知道函数边界在哪，于是多读一堆无关代码，还要再搜一次。</p></section>
+  <section><h3>为什么值得读</h3><p>你在做 AI 编程工具和 agent 时，探索仓库的 token 账单占大头，而且历史里的代码会反复进上下文。这个工作只挂一个 LSP 桥接加几个 hook，就能接进现有 shell 工作流，不用换框架也不用训模型。</p></section>
+  <section><h3>怎么做的</h3><p>SWELSP 在 agent 跑完 bash 后加一层后处理：grep 结果里 src/foo.py:42 会被改写成 src/foo.py:42::method1，把所在函数名附上去；报错堆栈也会加上符号名，并附上失败位置所在函数的完整定义。agent 拿到这个符号地址，就能调三个工具：get_code_overview 看文件里的符号树，read_def 一次读出整个函数定义，find_refs 找某个符号的所有引用。底层全部走 LSP（Language Server Protocol，IDE 用来查定义和引用的标准接口），所以不用为每种语言单独写分析管线，文件改了也只做增量同步。类比：以前是拿着手电筒照一行一行地找东西，光里一半是墙；现在给你一张带房间名的户型图，直接说「带我去厨房」。关键是它不强加流程，符号名就贴在 agent 已经在用的输出里，所以 agent 真的会用。</p></section>
+  <section><h3>关键结果</h3><p class="result">在 SWE-bench Multilingual（300 个实例）上 API 成本降 10.1–21.3%，在 SWE-QA（144 题）上降 19.8–29.6%，三个模型（DeepSeek-V4-Flash、DeepSeek-V4-Pro、GPT-5.5）上都保持或提升了 Pass@1。两个设置下搜索/读文件类工具的输出量下降 17–41%，在 OpenHands 里对比 Serena 和 AiderMap，单位解决任务的成本最低。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>LSP（Language Server Protocol）</dt><dd>IDE 用来问「这个符号定义在哪、被谁引用」的通用接口，主流语言都有现成实现</dd></div><div class="term"><dt>符号地址（symbol address）</dt><dd>文件路径加函数/类名路径，比如 options.go::parseOptSingleString，能唯一定位一个函数</dd></div><div class="term"><dt>窗口化读取（windowed read）</dt><dd>不知道函数在哪结束时，只能按固定行数一段段 sed 出来读</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>别让 agent 靠行号猜代码边界，把符号名塞进它已经会读的 grep 和报错输出里，它就会自己少读很多。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 是否大量花钱在探索代码上（grep/sed/读文件），而不是写修复？</li><li>我的目标语言有没有可用的 LSP 服务器？没有的话这套方案不成立。</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>编码智能体常通过文本搜索与代码阅读探索仓库，token开销大。SWELSP将语言服务器协议接入既有工作流，以符号标识符增强bash输出，便于直接检索定义与引用。实验在SWE-bench Multilingual降低API成本10.1%–21.3%，SWE-QA降低19.8%–29.6%，保持任务表现并减少中间搜索与窗口读码，在OpenHands中每解决任务成本低于Serena和AiderMap。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读正文即可，第 3 节的成本模型和第 4 节的 hook 设计值得细看，前置知识只需了解 agent 的工具调用循环和 LSP 大概是什么。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.29124">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.29124">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p2">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">2</span><span class="badge">AI 编码 / 编程代理</span><span class="date">2026-12-18</span></div>
+    <h2>小型编码智能体败在编辑而非搜索：Gemma 4在评分器忠实软件任务上的错误预算</h2>
+    <p class="en">Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>小模型修代码主要败在写编辑，不在找位置；作者用四段「错误预算」把失败拆开量化。</div>
+
+  <section><h3>它要解决什么</h3><p>大家以为小模型跑不动仓库级任务，是因为它找不到该改的代码。作者的疑问不同：任务失败时，到底输在哪一步。</p></section>
+  <section><h3>为什么值得读</h3><p>你写 AI 编程工具时，如果把预算都花在检索和索引上，可能是在优化错误的一步。这套「每一票都判分」的方法，可以直接用来诊断你自己的 agent 究竟卡在找代码、写补丁，还是选补丁。</p></section>
+  <section><h3>怎么做的</h3><p>作者用两个最小的 Gemma 4 模型（E2B 和 E4B），在 15 个 Python 库的 100 个真实 issue 任务上跑一个预算受限的 agent（每题限 8 分钟、28 次工具调用）。每题收集约 50 个候选补丁，全部离线跑该题保留的测试打分，把结果分进四个碗：agent 自己那次就解了、多采样后选择规则挑出来解了、有正确候选但没挑中、一个正确候选都没有。类比：像把一辆车抛锚的油量、轮胎、发动机分开检查，而不是只记一句「车没跑完全程」。另外他直接把手伸到参考答案改的位置去重采样，用来单独估「找代码」这一段的损失。最后还试了 LoRA 微调，看训练能不能救回来。</p></section>
+  <section><h3>关键结果</h3><p class="result">E4B 的四格是 23 / 7 / 7 / 63，E2B 是 8 / 8 / 15 / 69，最大损失是「根本写不出正确补丁」。定位并非瓶颈：agent 的编辑位置和参考修复重合的有 61（E4B）和 50（E2B）个任务。写作损失集中在多站点修复上：E4B 对单站点任务正确率 57%，多站点只有 18%。用模型自写测试做选择能把 E4B 从 23 提到 30 个任务且不掉任何一个。LoRA 微调没有提高编辑正确率。作者还记录了评测工具包的 7 个静默失败模式（公开 129 题初始只有 12 题能验证，修完输入侧问题后 104 题），以及一个影响 Gemma 4 LoRA 训练的注意力掩码不一致。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>error budget（错误预算）</dt><dd>把「这题没做对」拆成几个互不重叠的原因并各自计数，看哪一段损失最大。</dd></div><div class="term"><dt>CodeT / test-time selection</dt><dd>让模型自己写测试，用候选补丁能通过多少条自己写的测试来挑出一个。</dd></div><div class="term"><dt>multi-site fix（多站点修复）</dt><dd>一个 bug 的修复要动多个代码块或多个文件，而不是集中改一处。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>在小模型上，检索和定位的投入回报远低于提高「一次写对多处修改」的能力，而且没有测试跑通就别相信自己的评测结果。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我自己的 agent 失败样本里，有多少是位置找错、有多少是写错？我现在的日志能分清这两者吗？</li><li>我的离线评测环境会不会也有静默失败，让某些题永远跑不过，或者空补丁就能过？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>在15个Python库的100个问题解决任务上测试Gemma 4最小模型E2B/E4B，并用离线测试将候选补丁归入错误预算。E4B四类为23、7、7、63，E2B为8、8、15、69。主要损失不在定位而在修复编写：E4B单点任务正确率57%，多点仅18%；自写测试选择可将23提升至30。发布444个任务及候选补丁等资源。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：值得精读，尤其是错误预算的构造方式和第 3.2 节失败模式表；前置知识只需要会跑 pytest 和理解补丁/测试的基本概念，不需要模型训练背景。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.30224">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.30224">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p3">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">3</span><span class="badge">LLM 应用工程</span><span class="date">2026-12-18</span></div>
+    <h2>免训练提速：面向检索增强生成的分阶段并行推测</h2>
+    <p class="en">Training-Free Speedup for Retrieval-Augmented Generation with Staged Parallel Speculation</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>不改模型、不加训练，让检索和生成并行跑，再用自一致性挑答案，RAG 延迟最多降 57%</div>
+
+  <section><h3>它要解决什么</h3><p>RAG 先从外部知识库检索文档，再让大模型基于文档答题，现在多数方法只优化准确率，不管延迟。检索得等完才生成，大模型还要反复停下来等新证据，端到端时间被拖长。</p></section>
+  <section><h3>为什么值得读</h3><p>你做 agent 或知识库问答时，最痛的往往是每一轮都要停下来检索然后等生成。这套方法不改模型、不加训练，只是把调度和候选选择换掉，属于能在现有 pipeline 上直接试的工程改动。</p></section>
+  <section><h3>怎么做的</h3><p>SPS 把答案按固定大小的 chunk 一个接一个产出。生成当前 chunk 的同时，后台用「问题 + 已生成答案」异步检索下一轮要用的文档，两个分支在每个 chunk 结束时碰头；代价是证据滞后一个 chunk。拿到检索结果后，它用 K-means 把文档按内容聚成 k 类，每类随机抽一篇，拼成 m 份内容更分散的文档子集（实验里从 10 篇里取 5 篇），分别让模型并行生成候选 chunk。接着用 embedding 模型算候选两两的余弦相似度，取「平均最相似」的那个作为这一轮的正式输出。类比：就像边炒菜边让外卖在路上，这一锅用的是上一轮到的食材，下一锅的料已经在送；出锅前再从几份试炒里挑最像大家做的那一份。</p></section>
+  <section><h3>关键结果</h3><p class="result">作者在 PopQA、TriviaQA、PubHealth、ARC、ASQA 五个问答基准上零样本评测，比 Standard RAG 提升 54%，延迟基本持平；相比其他免训练 RAG 基线，平均延迟最多低 57%，同时准确率更高；免训练就达到需要微调的 Self-RAG 平均表现的 96%。表里最直观的一组是 Mistral-7B：PopQA 从 Standard RAG 的 32.59 提到 50.11，ARC 从 43.51 提到 71.76。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>RAG（检索增强生成）</dt><dd>先从知识库里查出相关文档，再把文档塞进提示词让模型答题。</dd></div><div class="term"><dt>自一致性（self-consistency）</dt><dd>同一道题生成多份答案，互相最像的那份通常最靠谱。</dd></div><div class="term"><dt>embedding 向量</dt><dd>把一段文字变成一串数字，语义越接近的两段文字，这串数字的方向越接近。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>延迟优化不一定靠训练或用大模型做验证，把检索异步化、用便宜的 embedding 相似度做挑答案，就能拿到大部分收益。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你现在的 RAG 链路里，检索占端到端时间的比例够大吗？如果检索本来就很快，并行化收益会很小。</li><li>证据滞后一个 chunk 对你的场景能接受吗？如果答案需要强依赖刚生成内容的精确引用，这个延迟可能影响质量。</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>检索增强生成常忽略检索延迟。SPS是一种免训练、即插即用的RAG框架，使推理与检索在分阶段检索中并行运行，消除推理停顿，并并行生成多个候选答案块后按自一致性择优。多基准实验中，SPS较标准RAG提升54%，延迟相当，较免训练基线均值延迟最多降低57%，达到微调方法96%的性能。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看 Algorithm 1 和 2.2–2.4 三节；前置知识只需要懂 RAG 基本流程、K-means 聚类和余弦相似度，不需要微调经验。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.30830">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.30830">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p4">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">4</span><span class="badge">LLM 应用工程</span><span class="date">2026-12-18</span></div>
+    <h2>双控环境下企业客服优化智能体AI工作流的基准测试与开发</h2>
+    <p class="en">Benchmarking and Developing Optimized Agentic AI Workflows for Enterprise Customer Service in Dual-Control Environments</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>搭了双控客服评测台，比较四种 agent 流程，提出路由混合方案 AURA。</div>
+
+  <section><h3>它要解决什么</h3><p>评测 agent 需要能交互的环境，静态数据集抓不到真实客服的多轮状态约束。作者把一家公司 450 条历史客服对话脱敏，做成 87 个多轮评测场景。</p></section>
+  <section><h3>为什么值得读</h3><p>你在做 agent 编排，天天在选是纯 ReAct 一把梭，还是加 verifier 或 planner。这篇给了不同编排的失败原因和成本数据，可直接当设计参考。</p></section>
+  <section><h3>怎么做的</h3><p>作者基于 τ²-Bench 的双控环境（agent 和模拟用户都能改同一份模拟数据库）搭评测台，并用一个适配器拦截工具的调用，把 LangGraph 的多节点流程接进模拟器。他们先用同一套题跑 ReAct、Reflexion、PEV、ToT 四种 LangGraph 实现，看各自的短板：ReAct 便宜但会违反业务规则，Reflexion 合规但简单问题也在烧 token，PEV 能处理多步事务但慢且贵。于是提出 AURA：入口放一个轻量分类器，把每个新用户消息分到三条子图之一——信息查询走精简 ReAct，政策审计走带 quality judge 的 Reflexion，多步事务走改写过的 PEV。事务路线用批量工具调用，把整份计划在一轮内并行执行完，同时用一个全局状态台账记住 App ID、工单号这类关键字段。类比：像医院分诊台，感冒直接去药房，要先审批的转合规窗口，需要连续检查的才排进流水线，而不是所有人按同一套流程走一遍。</p></section>
+  <section><h3>关键结果</h3><p class="result">174 次仿真（87 场景 × 2 轮）中，AURA 拿到 73.0% 的 Pass^1 和 69.0% 的 Pass^2，超过四个基线（最好的 Reflexion 是 59.2%）。平均每任务成本 0.0160 美元，比 PEV 便宜 58.7%，平均延迟 99.44 秒。路由分类器的 run 级准确率 87.76%，turn 级宏平均 85.75%。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>双控环境 (Dual-Control)</dt><dd>agent 和模拟用户都能读改同一份后台数据，更贴近真实客服。</dd></div><div class="term"><dt>Pass^1 / Pass^2</dt><dd>跑一次成功的比例，以及两次独立运行都成功的比例，后者反映稳定性。</dd></div><div class="term"><dt>Holistic Batch Execution</dt><dd>把多步工具调用打包在同一个回合里并行发出，省步数也省延迟。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>别用同一种编排跑所有请求：按类型分流，并用批量工具调用绕开步数上限。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 有没有明确的 max_steps 上限？顺序执行的流程会不会被它截断？</li><li>我的失败是业务动作没做成，还是把话说错了？两者的成功率能不能分开看？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>基于τ²-Bench双控环境构建交互评测平台，从客服日志生成87个多轮场景，比较ReAct、Reflexion、PEV与ToT。提出AURA混合工作流，以路由分类器动态分流简单查询、政策审核与事务序列。174次模拟中，AURA取得73.0% Pass^1和69.0% Pass^2，任务均成本0.0160美元，并分析上下文保持与恢复等失败案例。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看第三节 D 和第四节 A/B；前置知识是 LangGraph 或类似 agent 编排框架。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.30753">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.30753">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p5">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">5</span><span class="badge">Web 全栈 / 前端工程</span><span class="date">2026-12-12</span></div>
+    <h2>MCP-Web：轻松大规模地将前端状态、操作和UI暴露为AI智能体工具</h2>
+    <p class="en">MCP-Web: Effortlessly Exposing Frontend State, Actions, and UIs as Tools to AI Agents at Scale</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>把网页前端的状态直接生成 MCP 工具，让 AI 和用户改同一份状态，人机权限对等</div>
+
+  <section><h3>它要解决什么</h3><p>现在 AI 操作网页要么靠截图和 DOM，要么走后端 API。两条路都和用户的操作路径不同，所以「用户能做的 AI 也能做」得每个功能单独对齐，而且只存在于前端的视图状态（筛选、视图样式）后端根本没有。</p></section>
+  <section><h3>为什么值得读</h3><p>你做 agent 工具时会遇到同一件事：怎么让 AI 操作已有 Web 应用又不失控。这篇给了一套 TypeScript 库和实测量化的接口选型，可以直接抄进你接的 Next.js / Fastify 前端。</p></section>
+  <section><h3>怎么做的</h3><p>核心设计是把前端当作主控入口：用户改 GUI，AI 改从状态 schema 生成的 MCP 工具，两边写同一份声明式响应式状态，因此一致性只需在这一层保证。开发者用 Zod 描述每块状态，addStateTools() 自动生成 getter 和 setter 工具，并走和 GUI 完全相同的校验逻辑。浏览器里的工具通过 bridge 转发给 agent，多个标签页各自是独立会话。大 schema 有两个补充：把 schema 拆成 getter/setter 叫 expand，让模型写程序改状态叫 codeMode（跑在沙箱 iframe 里）。类比：以前是给 AI 单独开一扇后台小门，现在是让 AI 和用户走同一扇前门，门里只有一间屋子，谁进去看到的都一样。</p></section>
+  <section><h3>关键结果</h3><p class="result">在三个可视化语法（schema 42k–385k token）上跑 6 个模型设置、4320 次生成：整份 schema 用一个工具时，JSON 和写代码质量几乎一样；拆成很多小工具时，平均多花 9–19 倍 token。schema 索引能把 token 降 2.4 倍；推荐的「代码工具 + 索引 + 错误提示」平均质量 0.872，仅 0.7% 图表失败。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>MCP（Model Context Protocol）</dt><dd>一套让 AI 通过「调用工具」来操作外部系统的协议，工具由服务端声明、模型按 schema 调用。</dd></div><div class="term"><dt>声明式响应式状态</dt><dd>把界面里所有会变的东西（筛选条件、视图配置）统一成一个数据结构，改它界面就自动重绘。</dd></div><div class="term"><dt>schema 索引</dt><dd>把完整 schema 压缩成「属性名 + 类型」的目录，模型需要细节时再查，代替把整份文档塞进工具描述。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>大 schema 别拆成很多小工具，给模型一个工具 + 一份紧凑索引，必要时让它写一段程序一次性改完状态。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>你的 Web 应用状态能不能用一个 schema 完整描述？如果状态散在多个后端接口和组件内部，这套方案要先重构。</li><li>你的 agent 需要用户不开页面就跑任务，或者需要用户看不到的后台工具吗？这是论文点明的两个不适用场景。</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>AI智能体操作网页应用时需保持人机接管一致性。MCP-Web开源库将声明式响应状态、操作与UI暴露为MCP工具，即使模式很大。对JSON/代码接口及单/多工具在42k–385k token模式上比较4320次生成，完整文档下单JSON或代码工具质量相近，多小工具耗token为单程序调用的9–19倍；故默认JSON工具，大模式提供带模式索引的代码工具。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：值得扫读，重点读第 2 节（系统设计）和第 3 节的结论部分；前置知识是 MCP 基本概念和前端状态管理（Zod schema）。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.19621">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.19621">PDF</a></p>
+  </footer>
+</article>
+<article class="paper" id="p6">
+  <header class="paper-head">
+    <div class="kicker"><span class="num">6</span><span class="badge">开发者工具 / 测试 / 工程效率</span><span class="date">2026-12-17</span></div>
+    <h2>ODFuse：面向高效工具使用智能体的观测依赖引导步骤融合</h2>
+    <p class="en">ODFuse: Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents</p>
+  </header>
+
+  <div class="one-liner"><b>一句话</b>ODFuse 用一条提示词让 agent 按「观测依赖」决定步骤长度，步骤少 27-78%，成本最多降 50%</div>
+
+  <section><h3>它要解决什么</h3><p>多步工具调用 agent 每一步写完代码就得停下等结果。但很多操作其实不需要先看结果，vanilla CodeAct 每次都停，白白多付一轮模型推理的钱。</p></section>
+  <section><h3>为什么值得读</h3><p>它只改系统提示词，不加模块、不加验证器、不加模型调用，任何 CodeAct 风格的 agent 直接插就能用。你在做 agent 工具链的话，这是低成本省 token 的一招。</p></section>
+  <section><h3>怎么做的</h3><p>论文先定义「观测依赖」：一个操作如果必须先看到上一步的输出才能决定怎么写，就得停下等。反过来，只要参数能写成变量、字段名或任务里给的条件，两个操作就能放进同一步。做法叫 eager-ready fusion：每步把已经「就绪」的操作全塞进去，同时为每个被推迟的操作补一个取数调用，这样下一步就能跑它。类比：做饭时先把所有不依赖前一步结果的配料一次切完，但腌肉这类得先尝过咸淡再决定的事，留到下一轮。整件事只写在提示词里，模型自己按两阶段筛：先选操作，再决定打印哪些结果给下一步看。</p></section>
+  <section><h3>关键结果</h3><p class="result">两个基准（AppWorld、MCP-Universe）加四个骨干模型上，步骤比 vanilla CodeAct 少 27-78%，多数设置下每任务成本最多降 50%，准确率只小幅下降。相比「无脑尽量融合」的 AggFuse，平均少 86% 的过度融合。</p></section>
+
+  <section class="terms"><h3>三个术语</h3><dl><div class="term"><dt>观测依赖 (observation dependency)</dt><dd>必须看到上一步返回的结果，才知道这一步代码怎么写的那些操作。</dd></div><div class="term"><dt>CodeAct</dt><dd>把 agent 的每一步动作直接写成一段 Python 代码并执行，用变量传递结果，而不是调用 JSON 格式的工具。</dd></div><div class="term"><dt>过度融合 (over-fusion)</dt><dd>把两个本来该停下看结果的操作塞进同一步，导致代码瞎猜、报错或悄悄把数据写错。</dd></div></dl></section>
+
+  <div class="takeaway"><b>如果只记一件事</b>决定步骤边界的是「结果看了没」，不是「代码块够不够短」。</div>
+
+  <section><h3>自测</h3><ol class="checks"><li>我的 agent 每步停下来的地方，是不是有一半其实根本不需要看上一次的输出？</li><li>我的系统提示词里说的是「一次写小块代码」还是「按依赖决定写多少」？</li></ol></section>
+
+  <details><summary>展开中文摘要</summary><p>多步工具智能体在具有观测依赖的操作前必须结束步骤，因为未见中间结果就无法确定其用法。CodeAct 等仅隐式遵守该依赖，每段短代码后即停止并重做一轮推理；无条件融合则会依赖尚未观测的证据。我们提出 ODFuse，一种提示词级 CodeAct 扩展，按观测依赖融合已解决的操作、推迟未解决的操作。在 AppWorld、MCP-Universe 及四种骨干模型上，ODFuse 的步骤数减少 27-78%，多数设置下成本降幅达 50%，精度损失有限，过度融合平均减少 86%。</p></details>
+
+  <footer class="paper-foot">
+    <p class="reading">怎么读：扫读即可，重点看 Figure 5 的两阶段提示词模板，实验部分可按自己的基准选读。</p>
+    <p class="links"><a href="https://arxiv.org/abs/2612.28010">arXiv 原文</a><a href="https://arxiv.org/pdf/2612.28010">PDF</a></p>
+  </footer>
+</article>
+    <p class="foot">内容由 LLM 依据论文生成，数字与结论请以原文为准</p>
+  </main>
+</div>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var papers = Array.prototype.slice.call(document.querySelectorAll('.paper'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        links.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    papers.forEach(function (paper) { io.observe(paper); });
+  }
+  if (links.length) links[0].classList.add('active');
+
+  var sidebar = document.querySelector('.sidebar');
+  var overlay = document.querySelector('.overlay');
+  var button = document.querySelector('.menu-btn');
+  function close() {
+    if (!sidebar) return;
+    sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('show');
+  }
+  if (button) {
+    button.addEventListener('click', function () {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    });
+  }
+  if (overlay) overlay.addEventListener('click', close);
+  links.forEach(function (link) { link.addEventListener('click', close); });
+})();
+</script>
+</body>
+</html>

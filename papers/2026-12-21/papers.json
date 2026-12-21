@@ -1,0 +1,203 @@
+[
+  {
+    "id": "2612.29124",
+    "title": "SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents",
+    "abstract": "Coding agents spend substantial token budgets exploring repositories through text searches and code reads. These operations return line-based fragments, often prompting additional queries to identify complete definitions and follow relationships between symbols. Existing approaches reduce this overhead through context pruning or structured navigation, but may introduce additional dependencies, such as auxiliary models or dedicated analysis pipelines. Moreover, providing navigation tools alone does not ensure their effective use within existing agent workflows. We present SWELSP, a symbol-indexed navigation interface that connects Language Server Protocol to agents' established workflows. It augments bash outputs with symbol identifiers that agents can directly use to retrieve definitions and references. Our evaluation shows that SWELSP can reduce API cost by 10.1-21.3% on SWE-bench Multilingual, and 19.8-29.6% on SWE-QA while maintaining task performance on both benchmarks by reducing intermediate searches and windowed code reads of text-based exploration. It also achieves the lowest cost per resolved task against popular open-source tools such as Serena and AiderMap in openhands.",
+    "published": "2026-12-17",
+    "authors": [
+      "Gwihwan Go",
+      "Yujue Wang",
+      "Chijin Zhou"
+    ],
+    "url": "https://arxiv.org/abs/2612.29124",
+    "pdf": "https://arxiv.org/pdf/2612.29124",
+    "topic": "AI 编码 / 编程代理",
+    "categories": [
+      "cs.AI",
+      "cs.MA"
+    ],
+    "primary_category": "cs.AI",
+    "comment": "26 pages, accepted to ICLR27",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 5,
+    "days_old": 4,
+    "accepted_bonus": 8.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 92.0,
+    "llm_quality": 80.0,
+    "llm_reason": "LSP符号索引降低agent探索成本10-30%，工程落地性强",
+    "title_zh": "SWELSP：面向高效编码智能体的符号索引导航",
+    "abstract_zh": "编码智能体常通过文本搜索与代码阅读探索仓库，token开销大。SWELSP将语言服务器协议接入既有工作流，以符号标识符增强bash输出，便于直接检索定义与引用。实验在SWE-bench Multilingual降低API成本10.1%–21.3%，SWE-QA降低19.8%–29.6%，保持任务表现并减少中间搜索与窗口读码，在OpenHands中每解决任务成本低于Serena和AiderMap。"
+  },
+  {
+    "id": "2612.30224",
+    "title": "Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks",
+    "abstract": "Small language models that run on a single consumer GPU are widely expected to fail at repository-level software tasks because they cannot navigate a codebase. I test this for the two smallest Gemma 4 models, E2B and E4B, on 100 issue-resolution tasks from 15 small and mid-sized Python libraries. Every candidate patch the models produce, about 50 per task, is graded offline against the task's held-out tests, which assigns each task to one term of an error budget. With E4B, the agent's own patch solves 23 tasks, test-time selection among the candidates adds 7, a further 7 have a correct candidate that selection fails to pick, and 63 have no correct candidate at all. For E2B the four terms are 8, 8, 15 and 69. Three findings follow. First, locating the code is not the main loss: the site where the agent edits overlaps the reference fix on 61 (E4B) and 50 (E2B) of the 100 tasks. Second, selecting by agreement with tests the model writes itself takes E4B from 23 to 30 tasks without losing any, but it is limited by those tests. Third, writing the fix is the dominant loss, and it concentrates on fixes that touch several places: E4B produces a correct fix for 57% of single-site tasks but 18% of multi-site ones. The same split appears in the agents' own unconstrained patches and on 344 further tasks, and LoRA fine-tuning on a few hundred examples does not move it. I also document seven silent failure modes of the competition's offline evaluation kit and a train/serve attention-mask mismatch that affects LoRA training for Gemma 4. I release 444 execution-verified tasks, 13,829 graded candidate patches as a patch-selection benchmark, call graphs, training data and code; the budget can be recomputed on a CPU.",
+    "published": "2026-12-18",
+    "authors": [
+      "Harsh Patel"
+    ],
+    "url": "https://arxiv.org/abs/2612.30224",
+    "pdf": "https://arxiv.org/pdf/2612.30224",
+    "topic": "AI 编码 / 编程代理",
+    "categories": [
+      "cs.SE",
+      "cs.LG"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "33 pages, 4 figures. Overall Best Paper, Kaggle Gemma 4 Developer Agent paper track (2026). Code and data: https://github.com/harshpatel1692/gemma4-editwall",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 4,
+    "days_old": 3,
+    "accepted_bonus": 8.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 78.0,
+    "llm_quality": 83.0,
+    "llm_reason": "小模型失败在改写而非定位，量化误差预算且开源数据",
+    "title_zh": "小型编码智能体败在编辑而非搜索：Gemma 4在评分器忠实软件任务上的错误预算",
+    "abstract_zh": "在15个Python库的100个问题解决任务上测试Gemma 4最小模型E2B/E4B，并用离线测试将候选补丁归入错误预算。E4B四类为23、7、7、63，E2B为8、8、15、69。主要损失不在定位而在修复编写：E4B单点任务正确率57%，多点仅18%；自写测试选择可将23提升至30。发布444个任务及候选补丁等资源。"
+  },
+  {
+    "id": "2612.30830",
+    "title": "Training-Free Speedup for Retrieval-Augmented Generation with Staged Parallel Speculation",
+    "abstract": "Retrieval-augmented generation (RAG) leverages external knowledge bases to enhance the quality of answers produced by large language models (LLMs). However, retrieving relevant documents from large-scale databases can be time-consuming, and existing RAG methods primarily focus on improving accuracy while often overlooking latency. In this paper, we introduce Staged Parallel Speculation (SPS), a training-free RAG framework that achieves substantial latency reduction without sacrificing answer quality. Unlike many prior approaches that rely on task-specific training or model modifications, SPS is a plug-and-play method that requires no changes to the underlying models. Our framework enables the inference and retrieval systems to run in parallel during staged retrieval, thereby eliminating frequent pauses in the inference process and significantly accelerating generation. Furthermore, at each retrieval-generation stage, SPS first uses a model to generate multiple candidate answer chunks in parallel and then selects the most reliable output based on self-consistency among the candidates, thereby further improving answer quality. Extensive experiments across multiple benchmark datasets show that SPS improves performance by 54% over Standard RAG while maintaining comparable latency and consistently surpasses training-free RAG baselines by achieving higher accuracy with at most 57% lower mean latency, while still reaching 96% of the performance of finetuning-based methods, making it a practical choice for deployment in latency-sensitive applications such as agentic systems, enterprise knowledge management, or healthcare support.",
+    "published": "2026-12-18",
+    "authors": [
+      "Songwei Dong",
+      "Zihan Chen",
+      "Peng Wang"
+    ],
+    "url": "https://arxiv.org/abs/2612.30830",
+    "pdf": "https://arxiv.org/pdf/2612.30830",
+    "topic": "LLM 应用工程",
+    "categories": [
+      "cs.AI"
+    ],
+    "primary_category": "cs.AI",
+    "comment": "Accepted to Transactions on Machine Learning Research (TMLR), 2026",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 6,
+    "days_old": 3,
+    "accepted_bonus": 8.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 76.0,
+    "llm_quality": 70.0,
+    "llm_reason": "免训练 RAG 并行加速，即插即用，延迟数据充分",
+    "title_zh": "免训练提速：面向检索增强生成的分阶段并行推测",
+    "abstract_zh": "检索增强生成常忽略检索延迟。SPS是一种免训练、即插即用的RAG框架，使推理与检索在分阶段检索中并行运行，消除推理停顿，并并行生成多个候选答案块后按自一致性择优。多基准实验中，SPS较标准RAG提升54%，延迟相当，较免训练基线均值延迟最多降低57%，达到微调方法96%的性能。"
+  },
+  {
+    "id": "2612.30753",
+    "title": "Benchmarking and Developing Optimized Agentic AI Workflows for Enterprise Customer Service in Dual-Control Environments",
+    "abstract": "In online Customer Service Automation, the evaluation of Large Language Models (LLMs)-based Agentic AI systems remains a critical challenge due to the lack of interactive environments that capture real-world stateful constraints. This paper presents an interactive evaluation platform built upon the $τ^2$-Bench Dual-Control Environment framework. We construct 87 unique multi-turn evaluation scenarios by masking sensitive data from historical customer service logs of PT Qiscus Tekno Indonesia and extracting recurring interaction patterns through an automated generation pipeline. Under this platform, we conduct a comprehensive comparative analysis of four state-of-the-art agentic workflows implemented with the LangGraph framework: ReAct, Reflexion, Plan-Execute-Verify (PEV), and Tree of Thoughts (ToT). Based on empirical insights regarding the trade-offs of these baselines, we propose AURA (Adaptive Unified Routing Agent), a hybrid workflow that leverages a model-based route classifier to dynamically route queries. Simple queries are handled by a lightweight ReAct route, policy constraints are audited by a Reflexion route with a dedicated quality judge, and transactional sequences are executed by a modified PEV route using batch tool calls. Our experimental results across 174 simulations demonstrate that AURA outperforms all baselines, achieving a 73.0% Pass^1 rate and 69.0% Pass^2 rate while maintaining a highly cost-effective average operational cost of USD 0.0160 per task, achieving an optimal balance between performance and operational efficiency. We also provide a detailed qualitative failure analysis of edge cases, revealing critical insights into context retention and recovery behavior.",
+    "published": "2026-12-18",
+    "authors": [
+      "Ahmad Rizki",
+      "Fadhlan Nazhif Azizy",
+      "Ayu Purwarianti"
+    ],
+    "url": "https://arxiv.org/abs/2612.30753",
+    "pdf": "https://arxiv.org/pdf/2612.30753",
+    "topic": "LLM 应用工程",
+    "categories": [
+      "cs.AI"
+    ],
+    "primary_category": "cs.AI",
+    "comment": "Accepted version of the paper published in the 2026 13th International Conference on Advanced Informatics: Concepts, Theory and Applications (ICAICTA), Kampar, Malaysia, Oct. 20-21, 2026. 7 pages, 6 figures, 5 tables. Code and data: https://github.com/xmriz/coresearch-experiment-tau2",
+    "journal_ref": "2026 13th International Conference on Advanced Informatics: Concepts, Theory and Applications (ICAICTA), Kampar, Malaysia, 2026, pp. 1-6",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 16,
+    "days_old": 3,
+    "accepted_bonus": 8.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 66.0,
+    "llm_quality": 56.0,
+    "llm_reason": "LangGraph多agent工作流路由与成本对比，落地参考强，数据来源单一",
+    "title_zh": "双控环境下企业客服优化智能体AI工作流的基准测试与开发",
+    "abstract_zh": "基于τ²-Bench双控环境构建交互评测平台，从客服日志生成87个多轮场景，比较ReAct、Reflexion、PEV与ToT。提出AURA混合工作流，以路由分类器动态分流简单查询、政策审核与事务序列。174次模拟中，AURA取得73.0% Pass^1和69.0% Pass^2，任务均成本0.0160美元，并分析上下文保持与恢复等失败案例。"
+  },
+  {
+    "id": "2612.19621",
+    "title": "MCP-Web: Effortlessly Exposing Frontend State, Actions, and UIs as Tools to AI Agents at Scale",
+    "abstract": "AI agents that operate web apps can increase accessibility and productivity, but users should be able to take over at any point. Such human-AI parity is hard to achieve when agents act through a different path than the user, such as a backend MCP server. We argue that designing a web app around declarative reactive state makes parity straightforward: every state only needs to be reachable by the user through the GUI and by the agent through tools generated from the state's schema. For large schemas, the tools are the hard part: strict tool calling rejects them, and it remains unclear which alternative works best. We present MCP-Web, a set of open-source libraries that expose a web app's state, actions, and UI as Model Context Protocol (MCP) tools even when the state is large. To find a scalable design, we compared JSON and code interfaces, with one tool for the whole schema or many small tools, on three visualization grammars with schemas of 42k to 385k tokens, using six model settings over 4,320 generations. With full documentation, one JSON or code tool reached similar quality, but many small tools averaged 9-19x more tokens than one program calling them. Hence, MCP-Web defaults to JSON tools and offers a code tool with a schema index for large schemas.",
+    "published": "2026-12-12",
+    "authors": [
+      "Fritz Lekschas",
+      "Emily Reif"
+    ],
+    "url": "https://arxiv.org/abs/2612.19621",
+    "pdf": "https://arxiv.org/pdf/2612.19621",
+    "topic": "Web 全栈 / 前端工程",
+    "categories": [
+      "cs.SE",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "primary_category": "cs.SE",
+    "comment": "8 pages, 3 figures, 1 table. Submitted to NAACL 2027 System Demonstrations. Code and demos at https://mcp-web.dev",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 7,
+    "days_old": 9,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 2.0,
+    "llm_relevance": 93.0,
+    "llm_quality": 73.0,
+    "llm_reason": "把 Web 前端状态暴露为 MCP 工具，直击读者场景",
+    "title_zh": "MCP-Web：轻松大规模地将前端状态、操作和UI暴露为AI智能体工具",
+    "abstract_zh": "AI智能体操作网页应用时需保持人机接管一致性。MCP-Web开源库将声明式响应状态、操作与UI暴露为MCP工具，即使模式很大。对JSON/代码接口及单/多工具在42k–385k token模式上比较4320次生成，完整文档下单JSON或代码工具质量相近，多小工具耗token为单程序调用的9–19倍；故默认JSON工具，大模式提供带模式索引的代码工具。"
+  },
+  {
+    "id": "2612.28010",
+    "title": "ODFuse: Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents",
+    "abstract": "A multi-step tool-use LLM agent must end a step before any operation with an observation dependency: it cannot determine how it uses an intermediate result until it observes that result. Existing agents such as vanilla CodeAct satisfy this dependency only implicitly: they stop after every short block of code and pay for a new round of model reasoning at every stop. Fusing regardless removes those stops, but the agent then acts on evidence it has not seen. We introduce ODFuse, a prompt-only extension of CodeAct agents that constructs each execution step according to observation dependency: it fuses observation-resolved operations and defers unresolved ones until their required evidence has been observed. On two popular tool-use benchmarks (AppWorld and MCP-Universe) with four backbones, ODFuse takes 27-78% fewer steps than vanilla CodeAct, which cuts per-task cost by up to 50% in most settings at a limited loss of accuracy. It also commits 86% fewer over-fusions on average than an agent that fuses regardless, on the benchmark where that agent errs most.",
+    "published": "2026-12-17",
+    "authors": [
+      "Hyunwoo Jung",
+      "Sieun Park",
+      "Minkyu Shim"
+    ],
+    "url": "https://arxiv.org/abs/2612.28010",
+    "pdf": "https://arxiv.org/pdf/2612.28010",
+    "topic": "开发者工具 / 测试 / 工程效率",
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.SE"
+    ],
+    "primary_category": "cs.CL",
+    "comment": "25 pages, 10 figures, 12 tables",
+    "journal_ref": "",
+    "citations": 0,
+    "influential_citations": 0,
+    "relevance": 3,
+    "days_old": 4,
+    "accepted_bonus": 0.0,
+    "code_bonus": 0.0,
+    "citation_rate_bonus": 0.0,
+    "recency_bonus": 3.0,
+    "llm_relevance": 85.0,
+    "llm_quality": 75.0,
+    "llm_reason": "按观测依赖融合工具调用步骤，纯提示即可降成本一半",
+    "title_zh": "ODFuse：面向高效工具使用智能体的观测依赖引导步骤融合",
+    "abstract_zh": "多步工具智能体在具有观测依赖的操作前必须结束步骤，因为未见中间结果就无法确定其用法。CodeAct 等仅隐式遵守该依赖，每段短代码后即停止并重做一轮推理；无条件融合则会依赖尚未观测的证据。我们提出 ODFuse，一种提示词级 CodeAct 扩展，按观测依赖融合已解决的操作、推迟未解决的操作。在 AppWorld、MCP-Universe 及四种骨干模型上，ODFuse 的步骤数减少 27-78%，多数设置下成本降幅达 50%，精度损失有限，过度融合平均减少 86%。"
+  }
+]

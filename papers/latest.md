@@ -1,98 +1,100 @@
-# 📚 每周论文精选 · 2026年12月14日
+# 📚 每周论文精选 · 2026年12月21日
 
 > 共 6 篇 · AI 编码 / 编程代理 2 · LLM 应用工程 2 · Web 全栈 / 前端工程 1 · 开发者工具 / 测试 / 工程效率 1
 
-## 1. 衡量编程智能体成本的六大陷阱：来自代码模式跨提供商研究的证据
+## 1. SWELSP：面向高效编码智能体的符号索引导航
 
-**[Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode](https://arxiv.org/abs/2612.15434)**
+**[SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents](https://arxiv.org/abs/2612.29124)**
 
-AI 编码 / 编程代理 · 2026-12-09 · 🆕 新论文 · cs.SE
+AI 编码 / 编程代理 · 2026-12-17 · 🆕 新论文 · cs.AI / cs.MA
 
-通过跨五家提供商六种模型的预注册比较，量化代码模式成本测量中的六大陷阱：token量不等于成本、缓存配置属处理条件、计费数据可能缺失、执行顺序影响成本、脱离质量谈成本会误导、单一任务套件不足。研究给出成本测量清单并开源网关、日志与分析代码。
+编码智能体常通过文本搜索与代码阅读探索仓库，token开销大。SWELSP将语言服务器协议接入既有工作流，以符号标识符增强bash输出，便于直接检索定义与引用。实验在SWE-bench Multilingual降低API成本10.1%–21.3%，SWE-QA降低19.8%–29.6%，保持任务表现并减少中间搜索与窗口读码，在OpenHands中每解决任务成本低于Serena和AiderMap。
 
-💡 揭示coding agent成本度量六大陷阱，有代码数据，实用性极强
+💡 LSP符号索引降低agent探索成本10-30%，工程落地性强
 
-✍️ Max Reischl、Alexander Feurer
+✍️ Gwihwan Go、Yujue Wang、Chijin Zhou
 
-[arXiv:2612.15434](https://arxiv.org/abs/2612.15434) · [PDF](https://arxiv.org/pdf/2612.15434)
-
----
-
-## 2. Spec2Repo：从行为规范生成软件的编程智能体基准测试
-
-**[Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications](https://arxiv.org/abs/2612.13254)**
-
-AI 编码 / 编程代理 · 2026-12-08 · 🆕 新论文 · cs.SE
-
-Spec2Repo基准涵盖5种语言、150个任务，要求模型仅凭行为规范与空工作区生成软件仓库，并以16,597个测试经公开接口验证。按1,962项能力计算功能完成率（FCR），评测六种前沿模型与两种框架。最佳模型完成73.2%的能力，仅解决8.7%的问题；错误多发生于组件交接处，智能体常因自写单元测试通过而停止。
-
-💡 从规格生成整仓的严谨基准，测试与任务公开可复现
-
-✍️ Chuan Xiao、Zhengbo Jiao、Yiming Cheng
-
-[arXiv:2612.13254](https://arxiv.org/abs/2612.13254) · [PDF](https://arxiv.org/pdf/2612.13254)
+[arXiv:2612.29124](https://arxiv.org/abs/2612.29124) · [PDF](https://arxiv.org/pdf/2612.29124)
 
 ---
 
-## 3. ADMIT：面向文档问答智能体的支持门控记忆写入准入
+## 2. 小型编码智能体败在编辑而非搜索：Gemma 4在评分器忠实软件任务上的错误预算
 
-**[ADMIT: Support-Gated Memory-Write Admission for Document QA Agents](https://arxiv.org/abs/2612.18217)**
+**[Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks](https://arxiv.org/abs/2612.30224)**
 
-LLM 应用工程 · 2026-12-11 · 🆕 新论文 · cs.CL / cs.IR
+AI 编码 / 编程代理 · 2026-12-18 · 🆕 新论文 · cs.SE / cs.LG
 
-将证据约束记忆准入（ECMA）形式化，并提出ADMIT，分离答案交付与自动复用：检查提议值是否见于读者可见文本，每次写入至多重读一次；未通过者不进入可复用记忆，原答案仍作暂定输出。三种智能体设计中词汇污染由13.67%降至零，下游问答优于持续存储与随机扣留，并可迁移至十八种流程和五种数据设置。
+在15个Python库的100个问题解决任务上测试Gemma 4最小模型E2B/E4B，并用离线测试将候选补丁归入错误预算。E4B四类为23、7、7、63，E2B为8、8、15、69。主要损失不在定位而在修复编写：E4B单点任务正确率57%，多点仅18%；自写测试选择可将23提升至30。发布444个任务及候选补丁等资源。
 
-💡 agent 记忆写入准入规则清晰可落地，代码开源、多管线可复现
+💡 小模型失败在改写而非定位，量化误差预算且开源数据
 
-✍️ Joongmin Shin、Gyuho Shim、Hyeonseok Moon
+✍️ Harsh Patel
 
-[arXiv:2612.18217](https://arxiv.org/abs/2612.18217) · [PDF](https://arxiv.org/pdf/2612.18217)
-
----
-
-## 4. CHARMED：协调运行框架与智能体检索的用药推荐
-
-**[CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation](https://arxiv.org/abs/2612.17860)**
-
-LLM 应用工程 · 2026-12-11 · 🆕 新论文 · cs.LG / cs.AI
-
-提出CHARMED，结合小模型规划选择、确定性执行控制与候选压缩，用于电子病历用药推荐。MIMIC-IV上，强框架将Qwen3-1.7B候选召回从0.9105提至0.9565，无效动作终止从243降至零；Top-30压缩减少输入63.0%但召回降至0.8042。固定规划证据后，GRPO较SFT将平均F1从0.4465提至0.4931；MIMIC-III结果类似。
-
-✍️ Kyungkeon Chung、Hyejin Lee、Junyoung Park
-
-[arXiv:2612.17860](https://arxiv.org/abs/2612.17860) · [PDF](https://arxiv.org/pdf/2612.17860)
+[arXiv:2612.30224](https://arxiv.org/abs/2612.30224) · [PDF](https://arxiv.org/pdf/2612.30224)
 
 ---
 
-## 5. AMoRE：面向Web应用端到端蜕变测试的智能体框架
+## 3. 免训练提速：面向检索增强生成的分阶段并行推测
 
-**[AMoRE: An agentic framework for end-to-end metamorphic testing of web applications](https://arxiv.org/abs/2611.37418)**
+**[Training-Free Speedup for Retrieval-Augmented Generation with Staged Parallel Speculation](https://arxiv.org/abs/2612.30830)**
 
-Web 全栈 / 前端工程 · 2026-11-27 · 🆕 新论文 · cs.SE
+LLM 应用工程 · 2026-12-18 · 🆕 新论文 · cs.AI
 
-提出AMoRE，一种自动发现并生成网站蜕变测试的智能体工具，采用视觉语言模型探索界面与确定性编译执行相结合的混合架构：模型基于Set-of-Mark清单提出结构化蜕变关系，随后编译为Playwright测试并由确定性引擎成对执行评估，无需额外模型调用。在五个商业网站的初步评估中，100次探索生成并编译63条蜕变关系，48个测试成功执行。
+检索增强生成常忽略检索延迟。SPS是一种免训练、即插即用的RAG框架，使推理与检索在分阶段检索中并行运行，消除推理停顿，并并行生成多个候选答案块后按自一致性择优。多基准实验中，SPS较标准RAG提升54%，延迟相当，较免训练基线均值延迟最多降低57%，达到微调方法96%的性能。
 
-💡 代理自动生成Web端到端变异测试，可直接落地
+💡 免训练 RAG 并行加速，即插即用，延迟数据充分
 
-✍️ Andrei Coman、José Luis Fernández Alemán、Begoña Moros Valle
+✍️ Songwei Dong、Zihan Chen、Peng Wang
 
-[arXiv:2611.37418](https://arxiv.org/abs/2611.37418) · [PDF](https://arxiv.org/pdf/2611.37418)
+[arXiv:2612.30830](https://arxiv.org/abs/2612.30830) · [PDF](https://arxiv.org/pdf/2612.30830)
 
 ---
 
-## 6. LegoReview：利用拉取请求历史中的验证信号规模化代码审查数据
+## 4. 双控环境下企业客服优化智能体AI工作流的基准测试与开发
 
-**[LegoReview: Scaling Code Review Data with Verification from Pull Request Histories](https://arxiv.org/abs/2612.00862)**
+**[Benchmarking and Developing Optimized Agentic AI Workflows for Enterprise Customer Service in Dual-Control Environments](https://arxiv.org/abs/2612.30753)**
 
-开发者工具 / 测试 / 工程效率 · 2026-12-01 · 🆕 新论文 · cs.SE
+LLM 应用工程 · 2026-12-18 · 🆕 新论文 · cs.AI
 
-随着编码智能体大量编写代码，自动代码审查愈发必要。审查发现为开放自然语言，难用测试验证。利用 PR 历史中讨论与修订隐含的验证信号，提出 LegoReview，从 55.6 万已合并 PR 构建 16.8 万任务与 6 万轨迹。微调 Qwen3.5-35B-A3B-Base 后 F1 由 5.7 升至 56.1，并提升编码任务表现。
+基于τ²-Bench双控环境构建交互评测平台，从客服日志生成87个多轮场景，比较ReAct、Reflexion、PEV与ToT。提出AURA混合工作流，以路由分类器动态分流简单查询、政策审核与事务序列。174次模拟中，AURA取得73.0% Pass^1和69.0% Pass^2，任务均成本0.0160美元，并分析上下文保持与恢复等失败案例。
 
-💡 用PR历史构造可验证审查数据，微调收益显著
+💡 LangGraph多agent工作流路由与成本对比，落地参考强，数据来源单一
 
-✍️ Ruoyu Wang、Jierun Chen、Yuxin Jiang
+✍️ Ahmad Rizki、Fadhlan Nazhif Azizy、Ayu Purwarianti
 
-[arXiv:2612.00862](https://arxiv.org/abs/2612.00862) · [PDF](https://arxiv.org/pdf/2612.00862)
+[arXiv:2612.30753](https://arxiv.org/abs/2612.30753) · [PDF](https://arxiv.org/pdf/2612.30753)
+
+---
+
+## 5. MCP-Web：轻松大规模地将前端状态、操作和UI暴露为AI智能体工具
+
+**[MCP-Web: Effortlessly Exposing Frontend State, Actions, and UIs as Tools to AI Agents at Scale](https://arxiv.org/abs/2612.19621)**
+
+Web 全栈 / 前端工程 · 2026-12-12 · 🆕 新论文 · cs.SE / cs.AI / cs.CL
+
+AI智能体操作网页应用时需保持人机接管一致性。MCP-Web开源库将声明式响应状态、操作与UI暴露为MCP工具，即使模式很大。对JSON/代码接口及单/多工具在42k–385k token模式上比较4320次生成，完整文档下单JSON或代码工具质量相近，多小工具耗token为单程序调用的9–19倍；故默认JSON工具，大模式提供带模式索引的代码工具。
+
+💡 把 Web 前端状态暴露为 MCP 工具，直击读者场景
+
+✍️ Fritz Lekschas、Emily Reif
+
+[arXiv:2612.19621](https://arxiv.org/abs/2612.19621) · [PDF](https://arxiv.org/pdf/2612.19621)
+
+---
+
+## 6. ODFuse：面向高效工具使用智能体的观测依赖引导步骤融合
+
+**[ODFuse: Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents](https://arxiv.org/abs/2612.28010)**
+
+开发者工具 / 测试 / 工程效率 · 2026-12-17 · 🆕 新论文 · cs.CL / cs.AI / cs.SE
+
+多步工具智能体在具有观测依赖的操作前必须结束步骤，因为未见中间结果就无法确定其用法。CodeAct 等仅隐式遵守该依赖，每段短代码后即停止并重做一轮推理；无条件融合则会依赖尚未观测的证据。我们提出 ODFuse，一种提示词级 CodeAct 扩展，按观测依赖融合已解决的操作、推迟未解决的操作。在 AppWorld、MCP-Universe 及四种骨干模型上，ODFuse 的步骤数减少 27-78%，多数设置下成本降幅达 50%，精度损失有限，过度融合平均减少 86%。
+
+💡 按观测依赖融合工具调用步骤，纯提示即可降成本一半
+
+✍️ Hyunwoo Jung、Sieun Park、Minkyu Shim
+
+[arXiv:2612.28010](https://arxiv.org/abs/2612.28010) · [PDF](https://arxiv.org/pdf/2612.28010)
 
 ---
 
